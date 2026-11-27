@@ -243,10 +243,7 @@ export default function Rilievi() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-4 text-[#3d4a66] text-base md:text-[17px] font-normal leading-[1.65] max-w-[62ch] order-2 lg:order-1">
             <p>
-              Rilievi aerei di precisione per superfici estese, fabbricati, tetti e aree inaccessibili con <strong className="text-[#1B2A4A] font-bold">droni ad alta risoluzione</strong>.
-            </p>
-            <p>
-              Verifiche visive e termografiche con drone per rilievo danni, infiltrazioni d'acqua e verifica pannelli solari in sicurezza, senza ponteggi o piattaforme.
+              Voli con <strong className="text-[#1B2A4A] font-bold">drone DJI Mavic 3 Enterprise</strong> dotato di modulo RTK: ortofoto, modelli digitali del terreno e ispezioni di <strong className="text-[#1B2A4A] font-bold">coperture, facciate e aree non accessibili</strong>, senza ponteggi e in sicurezza.
             </p>
           </div>
           <div className="lg:col-span-6 flex items-center justify-center bg-white p-4 order-1 lg:order-2">
@@ -281,10 +278,7 @@ export default function Rilievi() {
           </div>
           <div className="lg:col-span-6 space-y-4 text-[#3d4a66] text-base md:text-[17px] font-normal leading-[1.65] max-w-[62ch]">
             <p>
-              Rilievi di inquadramento, tracciamenti di cantiere, <strong className="text-[#1B2A4A] font-bold">reti topografiche GNSS</strong>, operazioni catastali e calcolo volumi di sterro e riporto.
-            </p>
-            <p>
-              Ogni scansione laser e ogni volo fotogrammetrico vengono ancorati ai capisaldi topografici per garantire coerenza metrica e sovrapponibilità nel tempo.
+              Reti di inquadramento, capisaldi e punti di controllo con <strong className="text-[#1B2A4A] font-bold">strumentazione GNSS</strong>: scansioni e voli vengono riferiti allo stesso sistema di coordinate, con <strong className="text-[#1B2A4A] font-bold">precisione centimetrica</strong>, e restano confrontabili nel tempo.
             </p>
           </div>
         </div>
