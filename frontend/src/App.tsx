@@ -37,6 +37,7 @@ function App() {
           <Route path="portfolio" element={<Portfolio />} />
           <Route path="portfolio/:id" element={<ProjectDetail />} />
           <Route path="risorse" element={<Risorse />} />
+          <Route path="news" element={<Risorse />} />
           <Route path="simulatore" element={<SimulatorePage />} />
           <Route path="contatti" element={<Contatti />} />
           <Route path="privacy" element={<Privacy />} />

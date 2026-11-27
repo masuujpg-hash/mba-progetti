@@ -53,14 +53,8 @@ export default function Layout() {
         { name: 'Servizi BIM', path: '/servizi/bim' },
       ],
     },
-    {
-      name: 'Risorse',
-      path: '/risorse',
-      subLinks: [
-        { name: 'News', path: '/risorse' },
-        { name: 'Simulatore', path: '/simulatore' },
-      ],
-    },
+    { name: 'Simulatore', path: '/simulatore' },
+    { name: 'News', path: '/news' },
     { name: 'Contatti', path: '/contatti' },
   ];
 
@@ -122,7 +116,7 @@ export default function Layout() {
           </Link>
 
           {/* ── DESKTOP NAV ── */}
-          <nav className="hidden lg:flex items-center h-full gap-5 xl:gap-8">
+          <nav className="hidden lg:flex items-center h-full gap-3 xl:gap-6">
             {navLinks.map((link) => {
               const active = isLinkActive(link);
               const hasSub = Boolean(link.subLinks && link.subLinks.length > 0);
