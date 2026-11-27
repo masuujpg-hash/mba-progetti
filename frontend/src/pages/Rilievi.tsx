@@ -94,81 +94,74 @@ export default function Rilievi() {
         </div>
       </section>
 
-      {/* ── 3. STRIP SERVIZI + INTRO ── */}
+      {/* ── 3. STRUMENTAZIONE + INTRO ── */}
       <section className="py-10 sm:py-14 px-6 max-w-7xl mx-auto">
-        <div className="mb-2">
-          <span className="text-[#7b869d] text-[11px] font-medium uppercase tracking-[0.2em]">
-            AMBITI APPLICATIVI
+        <div className="mb-3">
+          <span className="text-[#F5C400] text-[11px] font-semibold uppercase tracking-[0.2em]">
+            STRUMENTAZIONE
           </span>
         </div>
 
-        {/* Horizontal Strip con i 6 Servizi di Rilievo */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-[#dfe3ea] border-y border-[#dfe3ea] mb-12 py-5 bg-white">
-          <div className="flex flex-col items-center justify-center text-center p-3 sm:p-4 group">
-            <svg className="w-[26px] h-[26px] text-[#1B2A4A] mb-2 group-hover:text-[#F5C400] transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        {/* Horizontal Strip con i 4 strumenti principali */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 border-y border-[#dfe3ea] mb-12 py-5 bg-white">
+          <div className="flex items-center gap-3.5">
+            <svg className="w-6 h-6 text-[#1B2A4A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 8V5h3M16 5h3v3M5 16v3h3M19 16v3h-3" />
-              <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+              <circle cx="12" cy="12" r="2" />
             </svg>
-            <span className="text-[11px] sm:text-[12px] font-medium text-[#1B2A4A] uppercase tracking-[0.06em] leading-tight">
-              LASER SCANNER 3D
-            </span>
+            <div>
+              <span className="text-[11px] font-bold text-[#1B2A4A] uppercase tracking-[0.08em] block leading-tight">
+                LASER SCANNER 3D
+              </span>
+              <span className="text-xs text-[#7b869d]">Leica BLK360</span>
+            </div>
           </div>
 
-          <div className="flex flex-col items-center justify-center text-center p-3 sm:p-4 group">
-            <svg className="w-[26px] h-[26px] text-[#1B2A4A] mb-2 group-hover:text-[#F5C400] transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <div className="flex items-center gap-3.5">
+            <svg className="w-6 h-6 text-[#1B2A4A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
               <line x1="8" y1="8" x2="16" y2="16" />
               <line x1="16" y1="8" x2="8" y2="16" />
               <circle cx="12" cy="12" r="2" fill="currentColor" />
-              <circle cx="6" cy="6" r="3" />
-              <circle cx="18" cy="6" r="3" />
-              <circle cx="6" cy="18" r="3" />
-              <circle cx="18" cy="18" r="3" />
+              <circle cx="6" cy="6" r="2.5" />
+              <circle cx="18" cy="6" r="2.5" />
+              <circle cx="6" cy="18" r="2.5" />
+              <circle cx="18" cy="18" r="2.5" />
             </svg>
-            <span className="text-[11px] sm:text-[12px] font-medium text-[#1B2A4A] uppercase tracking-[0.06em] leading-tight">
-              DRONE E<br />FOTOGRAMMETRIA
-            </span>
+            <div>
+              <span className="text-[11px] font-bold text-[#1B2A4A] uppercase tracking-[0.08em] block leading-tight">
+                DRONE
+              </span>
+              <span className="text-xs text-[#7b869d]">DJI Mavic 3 Enterprise RTK</span>
+            </div>
           </div>
 
-          <div className="flex flex-col items-center justify-center text-center p-3 sm:p-4 group">
-            <svg className="w-[26px] h-[26px] text-[#1B2A4A] mb-2 group-hover:text-[#F5C400] transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="12" cy="12" r="6" />
-              <line x1="12" y1="2" x2="12" y2="22" />
-              <line x1="2" y1="12" x2="22" y2="12" />
+          <div className="flex items-center gap-3.5">
+            <svg className="w-6 h-6 text-[#1B2A4A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="9" r="2" />
+              <path d="M8.5 5.5a5 5 0 0 0 0 7M15.5 5.5a5 5 0 0 1 0 7" />
+              <line x1="12" y1="11" x2="12" y2="21" />
+              <line x1="8" y1="21" x2="16" y2="21" />
             </svg>
-            <span className="text-[11px] sm:text-[12px] font-medium text-[#1B2A4A] uppercase tracking-[0.06em] leading-tight">
-              TOPOGRAFIA GNSS
-            </span>
+            <div>
+              <span className="text-[11px] font-bold text-[#1B2A4A] uppercase tracking-[0.08em] block leading-tight">
+                GPS TOPOGRAFICO
+              </span>
+              <span className="text-xs text-[#7b869d]">ProTrack</span>
+            </div>
           </div>
 
-          <div className="flex flex-col items-center justify-center text-center p-3 sm:p-4 group">
-            <svg className="w-[26px] h-[26px] text-[#1B2A4A] mb-2 group-hover:text-[#F5C400] transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="4" y="3" width="16" height="18" rx="1.5" />
-              <path d="M12 3l2 6-4 4 4 4-2 4" />
+          <div className="flex items-center gap-3.5">
+            <svg className="w-6 h-6 text-[#1B2A4A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M4 10h16l-2 5H6l-2-5z" />
+              <path d="M8 18c2.5 2 5.5 2 8 0" />
+              <line x1="12" y1="6" x2="12" y2="10" />
             </svg>
-            <span className="text-[11px] sm:text-[12px] font-medium text-[#1B2A4A] uppercase tracking-[0.06em] leading-tight">
-              MAPPATURA DEL<br />DEGRADO
-            </span>
-          </div>
-
-          <div className="flex flex-col items-center justify-center text-center p-3 sm:p-4 group">
-            <svg className="w-[26px] h-[26px] text-[#1B2A4A] mb-2 group-hover:text-[#F5C400] transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9z" />
-              <path d="M12 17v-6m-3 3l3-3 3 3" />
-            </svg>
-            <span className="text-[11px] sm:text-[12px] font-medium text-[#1B2A4A] uppercase tracking-[0.06em] leading-tight">
-              ISPEZIONI IN QUOTA
-            </span>
-          </div>
-
-          <div className="flex flex-col items-center justify-center text-center p-3 sm:p-4 group">
-            <svg className="w-[26px] h-[26px] text-[#1B2A4A] mb-2 group-hover:text-[#F5C400] transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              <polygon points="1 6 8 2 16 6 23 2 23 18 16 22 8 18 1 22 1 6" />
-              <line x1="8" y1="2" x2="8" y2="18" />
-              <line x1="16" y1="6" x2="16" y2="22" />
-            </svg>
-            <span className="text-[11px] sm:text-[12px] font-medium text-[#1B2A4A] uppercase tracking-[0.06em] leading-tight">
-              CARTOGRAFIA E<br />ORTOFOTO
-            </span>
+            <div>
+              <span className="text-[11px] font-bold text-[#1B2A4A] uppercase tracking-[0.08em] block leading-tight">
+                GEORADAR
+              </span>
+              <span className="text-xs text-[#7b869d]">GPR, indagini del sottosuolo</span>
+            </div>
           </div>
         </div>
 
@@ -178,34 +171,29 @@ export default function Rilievi() {
         </h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div className="lg:col-span-6 space-y-5 text-[#3d4a66] text-base md:text-[17px] font-normal leading-[1.65] max-w-[62ch]">
+          <div className="lg:col-span-6 space-y-4 text-[#3d4a66] text-base md:text-[17px] font-normal leading-[1.65] max-w-[62ch]">
             <p>
-              Prima di progettare, restaurare o proporre migliorie in gara occorre sapere come è fatto davvero l’esistente. Acquisiamo <strong className="text-[#1B2A4A] font-bold">dati metrici ad alta precisione</strong> con <strong className="text-[#1B2A4A] font-bold">laser scanner 3D, droni fotogrammetrici e stazioni GNSS topografiche</strong>, per fabbricati esistenti, complessi storici e infrastrutture.
-            </p>
-            <p>
-              Dalla nuvola di punti georeferenziata ricaviamo <strong className="text-[#1B2A4A] font-bold">elaborati 2D e 3D, ortofoto, mappature del degrado e modelli BIM</strong>: un unico dato di partenza, utilizzabile da progettisti, imprese e direzione lavori.
+              Prima di progettare, restaurare o proporre migliorie in gara occorre sapere come è fatto davvero l’esistente. Con <strong className="text-[#1B2A4A] font-bold">laser scanner 3D, droni fotogrammetrici e stazioni GNSS</strong> acquisiamo dati metrici georeferenziati di edifici, complessi storici e infrastrutture, e ne ricaviamo <strong className="text-[#1B2A4A] font-bold">elaborati 2D e 3D, ortofoto e mappature del degrado</strong>.
             </p>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="relative rounded-[2px] overflow-hidden border border-[#dfe3ea] shadow-sm group">
-              <img
-                src="/media/rilievi_nuvola_punti.jpg"
-                alt="Rilievo Laser Scanner Nuvola di Punti"
-                className="w-full h-auto max-h-[380px] object-cover group-hover:scale-[1.02] transition-transform duration-700"
-              />
-            </div>
+          <div className="lg:col-span-6 flex items-center justify-center bg-white">
+            <img
+              src="/media/rilievi_nuvola_punti.jpg"
+              alt="Rilievo Laser Scanner Nuvola di Punti"
+              className="w-full h-auto max-h-[360px] object-contain"
+            />
           </div>
         </div>
       </section>
 
       {/* ── 4. SEZIONI ALTERNATE SPECIALISTICHE ── */}
 
-      {/* 4A: LASER SCANNER */}
+      {/* 4A: LASER SCANNER 3D */}
       <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto border-t border-[#dfe3ea]">
         <div className="mb-4">
           <span className="bg-[#F5C400] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-3.5 py-1 rounded-[1px] inline-block shadow-2xs">
-            LASER SCANNER
+            LASER SCANNER 3D
           </span>
         </div>
         <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-[0.04em] leading-[1.15] mb-8">
@@ -221,10 +209,7 @@ export default function Rilievi() {
           </div>
           <div className="lg:col-span-6 space-y-4 text-[#3d4a66] text-base md:text-[17px] font-normal leading-[1.65] max-w-[62ch]">
             <p>
-              Scansioni ad alta definizione con restituzione di <strong className="text-[#1B2A4A] font-bold">nuvole di punti georiferite</strong> e sezioni grezze a precisione millimetrica.
-            </p>
-            <p>
-              Conversione diretta da nuvola di punti a modello parametrico 3D per edilizia, infrastrutture e verifica geometrica delle strutture esistenti.
+              Scansioni ad alta definizione con <strong className="text-[#1B2A4A] font-bold">laser scanner terrestre</strong> (Leica BLK360 o equivalente): nuvole di punti georeferenziate e immagini sferiche HDR per edifici esistenti, complessi storici e interni dalla <strong className="text-[#1B2A4A] font-bold">geometria complessa</strong>.
             </p>
           </div>
         </div>
