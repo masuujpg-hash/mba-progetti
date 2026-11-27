@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { 
   CaretLeft,
   CaretRight,
+  ArrowUpRight,
   Buildings,
   Calendar,
   Medal,
@@ -24,16 +25,9 @@ export default function Home() {
 
   const [portfolioIndex, setPortfolioIndex] = useState(0);
   const [portfolioItemsPerView, setPortfolioItemsPerView] = useState(2);
-  const [newsItemsPerView, setNewsItemsPerView] = useState(3);
   const [isPortfolioPaused, setIsPortfolioPaused] = useState(false);
   const portfolioContainerRef = useRef<HTMLDivElement>(null);
   const [portfolioWidth, setPortfolioWidth] = useState(0);
-
-  // NEWS CAROUSEL STATE
-  const [newsIndex, setNewsIndex] = useState(0);
-  const [isNewsPaused, setIsNewsPaused] = useState(false);
-  const newsContainerRef = useRef<HTMLDivElement>(null);
-  const [newsWidth, setNewsWidth] = useState(0);
 
   useEffect(() => {
     const handleUpdate = () => {
@@ -53,9 +47,6 @@ export default function Home() {
       if (portfolioContainerRef.current) {
         setPortfolioWidth(portfolioContainerRef.current.clientWidth);
       }
-      if (newsContainerRef.current) {
-        setNewsWidth(newsContainerRef.current.clientWidth);
-      }
 
       // Portfolio: 1 su mobile, 2 su desktop e tablet per mostrare schede più grandi e impattanti
       if (window.innerWidth < 640) {
@@ -63,22 +54,12 @@ export default function Home() {
       } else {
         setPortfolioItemsPerView(2);
       }
-
-      // News: 1 su mobile, 2 su tablet, 3 su desktop
-      if (window.innerWidth < 640) {
-        setNewsItemsPerView(1);
-      } else if (window.innerWidth < 1024) {
-        setNewsItemsPerView(2);
-      } else {
-        setNewsItemsPerView(3);
-      }
     };
 
     updateDimensions();
     window.addEventListener('resize', updateDimensions);
     const ro = new ResizeObserver(updateDimensions);
     if (portfolioContainerRef.current) ro.observe(portfolioContainerRef.current);
-    if (newsContainerRef.current) ro.observe(newsContainerRef.current);
 
     return () => {
       window.removeEventListener('resize', updateDimensions);
@@ -87,15 +68,10 @@ export default function Home() {
   }, []);
 
   const maxPortfolioIndex = Math.max(0, homeProjects.length - portfolioItemsPerView);
-  const maxNewsIndex = Math.max(0, homeArticles.length - newsItemsPerView);
 
   useEffect(() => {
     setPortfolioIndex((prev) => Math.min(prev, maxPortfolioIndex));
   }, [maxPortfolioIndex]);
-
-  useEffect(() => {
-    setNewsIndex((prev) => Math.min(prev, maxNewsIndex));
-  }, [maxNewsIndex]);
 
   const gap = 24;
   const portfolioCardWidth = portfolioWidth > 0 
@@ -103,12 +79,6 @@ export default function Home() {
     : 0;
   const portfolioStep = portfolioCardWidth + gap;
   const portfolioX = -(portfolioIndex * portfolioStep);
-
-  const newsCardWidth = newsWidth > 0 
-    ? (newsItemsPerView === 1 ? newsWidth : (newsWidth - (newsItemsPerView - 1) * gap) / newsItemsPerView)
-    : 0;
-  const newsStep = newsCardWidth + gap;
-  const newsX = -(newsIndex * newsStep);
 
   // Autoplay automatico a intervallo per il carosello progetti
   useEffect(() => {
@@ -121,17 +91,6 @@ export default function Home() {
     return () => clearInterval(interval);
   }, [isPortfolioPaused, homeProjects.length, portfolioItemsPerView, maxPortfolioIndex]);
 
-  // Autoplay automatico a intervallo per il carosello news
-  useEffect(() => {
-    if (isNewsPaused || homeArticles.length <= newsItemsPerView) return;
-
-    const interval = setInterval(() => {
-      setNewsIndex((prev) => (prev >= maxNewsIndex ? 0 : prev + 1));
-    }, 5000);
-
-    return () => clearInterval(interval);
-  }, [isNewsPaused, homeArticles.length, newsItemsPerView, maxNewsIndex]);
-
   const handleNextPortfolio = () => {
     setPortfolioIndex((prev) => (prev >= maxPortfolioIndex ? 0 : prev + 1));
   };
@@ -140,27 +99,9 @@ export default function Home() {
     setPortfolioIndex((prev) => (prev <= 0 ? maxPortfolioIndex : prev - 1));
   };
 
-  const handleNextNews = () => {
-    setNewsIndex((prev) => (prev >= maxNewsIndex ? 0 : prev + 1));
-  };
-
-  const handlePrevNews = () => {
-    setNewsIndex((prev) => (prev <= 0 ? maxNewsIndex : prev - 1));
-  };
-
-  // Specific article images matching the mockup
-  const newsImages = [
-    '/media/portfolio/15_ospedale_sarteano.jpg',
-    '/media/portfolio/p02.webp',
-    '/media/portfolio/p03.webp'
-  ];
-
   // Touch Swipe Refs for Mobile
   const portfolioTouchStartX = useRef<number>(0);
   const portfolioTouchStartY = useRef<number>(0);
-
-  const newsTouchStartX = useRef<number>(0);
-  const newsTouchStartY = useRef<number>(0);
 
   return (
     <div className="bg-white selection:bg-navy selection:text-white overflow-x-hidden">
@@ -228,7 +169,7 @@ export default function Home() {
           {/* Section Header */}
           <div className="text-left mb-10">
             <span className="inline-block bg-[#F5C400] text-white text-[11px] font-medium tracking-[0.2em] px-3.5 py-1 rounded-[1px] uppercase mb-4 shadow-2xs font-outfit">
-              GARE OEPV
+              GARE OEV
             </span>
             <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-4xl font-bold tracking-[0.04em] uppercase leading-[1.15] mb-5 font-outfit">
               SPECIALISTI IN OFFERTE TECNICHE MIGLIORATIVE
@@ -476,95 +417,73 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── 6. AGGIORNAMENTI DALLO STUDIO (NEWS / BLOG) ── */}
-      <section className="py-16 md:py-24 bg-white border-t border-navy/5">
+      {/* ── 6. MBA NEWS ── */}
+      <section className="py-16 md:py-24 bg-white border-t border-navy/5 font-outfit">
         <div className="max-w-7xl mx-auto px-6">
           {/* Section Header */}
           <div className="mb-10">
-            <span className="inline-block bg-[#F5C400] text-white text-[11px] font-medium tracking-[0.2em] px-3.5 py-1 rounded-[1px] uppercase mb-4 shadow-2xs font-outfit">
+            <span className="inline-block bg-[#F5C400] text-white text-[11px] font-medium tracking-[0.2em] px-3.5 py-1 rounded-[1px] uppercase mb-4 shadow-2xs">
               NEWS
             </span>
-            <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-[0.04em] leading-[1.15] mb-4 font-outfit">
-              AGGIORNAMENTI DALLO STUDIO
+            <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-[0.04em] leading-[1.15] mb-4">
+              MBA NEWS
             </h2>
-            <p className="text-[#3d4a66] text-base md:text-[17px] font-normal max-w-xl leading-[1.65] font-outfit">
-              Gare aggiudicate, novità normative sul codice dei contratti, strumenti per le imprese.
+            <p className="text-[#3d4a66] text-base md:text-[17px] font-normal max-w-xl leading-[1.65]">
+              Normativa, strategie e prospettive sugli appalti pubblici.
             </p>
           </div>
 
-          {/* News Slider Track with Mobile Touch Swipe and Auto-slide Pause */}
-          <div 
-            ref={newsContainerRef}
-            className="overflow-hidden relative touch-pan-y"
-            onMouseEnter={() => setIsNewsPaused(true)}
-            onMouseLeave={() => setIsNewsPaused(false)}
-            onTouchStart={(e) => {
-              setIsNewsPaused(true);
-              newsTouchStartX.current = e.touches[0].clientX;
-              newsTouchStartY.current = e.touches[0].clientY;
-            }}
-            onTouchEnd={(e) => {
-              setIsNewsPaused(false);
-              const deltaX = newsTouchStartX.current - e.changedTouches[0].clientX;
-              const deltaY = newsTouchStartY.current - e.changedTouches[0].clientY;
-              if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 40) {
-                if (deltaX > 0) {
-                  handleNextNews();
-                } else {
-                  handlePrevNews();
-                }
-              }
-            }}
-          >
-            <motion.div 
-              animate={{ x: newsX }}
-              transition={{ ease: [0.16, 1, 0.3, 1], duration: 0.5 }}
-              className="flex gap-6"
-            >
-              {homeArticles.map((art, idx) => (
-                <div 
-                  key={art.id} 
-                  style={{ width: newsCardWidth > 0 ? `${newsCardWidth}px` : '100%' }}
-                  className="shrink-0"
+          {/* Griglia 3 Articoli Editorial */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            {homeArticles.slice(0, 3).map((art, idx) => {
+              const num = String(idx + 1).padStart(2, '0');
+              return (
+                <Link
+                  key={art.id}
+                  to={`/news/${art.slug}`}
+                  className="group flex flex-col justify-between"
                 >
-                  <ArticleCard 
-                    title={art.title}
-                    category={art.category}
-                    excerpt={art.excerpt}
-                    image={newsImages[idx % newsImages.length] || art.coverImage}
-                    date={art.publishedAt}
-                  />
-                </div>
-              ))}
-            </motion.div>
+                  <div>
+                    <div className="aspect-[16/10] bg-[#f4f6f9] overflow-hidden rounded-[2px] mb-4">
+                      <img
+                        src={art.coverImage}
+                        alt={art.title}
+                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
+                      />
+                    </div>
+                    <span className="text-[#7b869d] text-[11px] font-medium uppercase tracking-[0.18em] block mb-2">
+                      {num} / {art.category}
+                    </span>
+                    <h3 className="text-[#1B2A4A] text-base sm:text-[18px] font-bold leading-snug group-hover:text-[#F5C400] transition-colors line-clamp-2 mb-2">
+                      {art.title}
+                    </h3>
+                    <p className="text-[#3d4a66] text-sm font-normal leading-relaxed line-clamp-2 mb-5">
+                      {art.excerpt}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-3 border-t border-[#dfe3ea]/70">
+                    <span className="text-[#7b869d] text-xs">
+                      {art.readTime || '5 min di lettura'}
+                    </span>
+                    <span className="w-8 h-8 bg-[#F5C400] text-[#1B2A4A] flex items-center justify-center rounded-[2px] group-hover:bg-[#1B2A4A] group-hover:text-white transition-colors">
+                      <ArrowUpRight size={15} weight="bold" />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
 
-          {/* Bottom Bar: CTA on Left, Carousel Controls on Right (Allineati sulla stessa riga anche da mobile) */}
-          <div className="mt-8 sm:mt-10 flex flex-row items-center justify-between gap-3 sm:gap-4">
+          {/* Bottom Bar CTA */}
+          <div className="mt-10">
             <Link 
-              to="/risorse" 
-              className="border border-[#1B2A4A]/25 hover:border-[#F5C400] hover:text-[#F5C400] bg-white h-[48px] sm:h-[52px] px-4 sm:px-[26px] py-[14px] text-[11px] tracking-[0.16em] sm:tracking-[0.2em] uppercase font-medium text-[#1B2A4A] transition-all rounded-[2px] shadow-2xs inline-flex items-center justify-between gap-4 sm:min-w-[240px] group flex-1 sm:flex-initial"
+              to="/news" 
+              className="border border-[#1B2A4A]/25 hover:border-[#F5C400] hover:text-[#F5C400] bg-white h-[48px] sm:h-[52px] px-5 sm:px-[26px] py-[14px] text-[11px] tracking-[0.16em] sm:tracking-[0.2em] uppercase font-medium text-[#1B2A4A] transition-all rounded-[2px] shadow-2xs inline-flex items-center justify-between gap-4 min-w-[240px] group"
             >
-              <span className="truncate">TUTTE LE NEWS</span>
+              <span>TUTTE LE NEWS</span>
               <CaretRight size={15} className="group-hover:translate-x-1 transition-transform shrink-0" />
             </Link>
-
-            <div className="flex items-center justify-end gap-2 sm:gap-3 shrink-0">
-              <button 
-                onClick={handlePrevNews}
-                className="w-10 h-10 sm:w-11 sm:h-11 border border-[#1B2A4A]/20 text-[#1B2A4A] hover:border-[#F5C400] hover:text-[#F5C400] transition-colors bg-white rounded-[1px] shadow-2xs flex items-center justify-center shrink-0"
-                aria-label="Articolo Precedente"
-              >
-                <CaretLeft size={18} />
-              </button>
-              <button 
-                onClick={handleNextNews}
-                className="w-10 h-10 sm:w-11 sm:h-11 border border-[#1B2A4A]/20 text-[#1B2A4A] hover:border-[#F5C400] hover:text-[#F5C400] transition-colors bg-white rounded-[1px] shadow-2xs flex items-center justify-center shrink-0"
-                aria-label="Articolo Successivo"
-              >
-                <CaretRight size={18} />
-              </button>
-            </div>
           </div>
         </div>
       </section>
@@ -704,62 +623,6 @@ function ServiceBentoCard({ icon: Icon, title, link, desc }: { icon: any; title:
       <div className="flex items-center gap-2 text-[#F5C400] text-[11px] font-medium uppercase tracking-[0.2em] font-outfit group-hover:text-[#1B2A4A] transition-colors pt-6 border-t border-[#1B2A4A]/10">
         <span>SCOPRI IL SETTORE</span>
         <CaretRight size={13} weight="bold" className="group-hover:translate-x-1 transition-transform" />
-      </div>
-    </Link>
-  );
-}
-
-function formatArticleDate(dateStr?: string) {
-  if (!dateStr) return '';
-  try {
-    const d = new Date(dateStr);
-    if (isNaN(d.getTime())) return dateStr;
-    const day = d.getDate();
-    const months = [
-      'Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno',
-      'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'
-    ];
-    return `${day} ${months[d.getMonth()]} ${d.getFullYear()}`;
-  } catch {
-    return dateStr;
-  }
-}
-
-function ArticleCard({ 
-  title, 
-  excerpt, 
-  image, 
-  date 
-}: { 
-  title: string; 
-  category?: string; 
-  excerpt: string; 
-  image: string; 
-  date?: string; 
-}) {
-  const displayDate = date ? formatArticleDate(date) : '';
-
-  return (
-    <Link to="/risorse" className="block group h-full">
-      <div className="relative aspect-[4/3] bg-neutral-100 overflow-hidden rounded-[1px]">
-        <img 
-          src={image} 
-          alt={title}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-        />
-      </div>
-      <div className="pt-4 space-y-1 text-left">
-        {displayDate && (
-          <span className="text-[#7b869d] text-xs font-normal block font-outfit">
-            {displayDate}
-          </span>
-        )}
-        <h3 className="text-[#1B2A4A] text-base sm:text-[17px] font-bold leading-snug group-hover:text-[#F5C400] transition-colors line-clamp-2 font-outfit">
-          {title}
-        </h3>
-        <p className="text-[#3d4a66] text-sm sm:text-[15px] font-normal leading-relaxed line-clamp-2 font-outfit">
-          {excerpt}
-        </p>
       </div>
     </Link>
   );
