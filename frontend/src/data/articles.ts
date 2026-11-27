@@ -2,12 +2,22 @@ export interface Article {
   id: string;
   title: string;
   slug: string;
-  category: 'Normativa' | 'Tecnica' | 'BIM' | 'Case Study' | 'Generale';
+  category:
+    | 'Normativa'
+    | 'Tecnica'
+    | 'BIM'
+    | 'Case Study'
+    | 'Generale'
+    | 'Normativa e giurisprudenza'
+    | 'Strategie di gara'
+    | 'Analisi economica'
+    | 'Aggiudicazioni e risultati';
   excerpt: string;
   content: string;
   coverImage: string;
   publishedAt: string;
   author: string;
+  readTime?: string;
   order?: number;
   featuredInHome?: boolean;
   orderHome?: number;
@@ -16,35 +26,44 @@ export interface Article {
 export const articles: Article[] = [
   {
     id: "art-01",
-    title: "Le novità del D.Lgs. 36/2023 per le gare OEPV",
-    slug: "novita-dlgs-36-2023-gare-oepv",
-    category: "Normativa",
-    excerpt: "Una guida pratica alle principali modifiche normative del Codice dei Contratti Pubblici e ai loro effetti sulla redazione delle offerte tecniche.",
-    content: "Il D.Lgs. 36/2023 ha introdotto importanti novità nella disciplina dei contratti pubblici, rafforzando il principio del risultato e della fiducia. Nella valutazione delle offerte economicamente più vantaggiose (OEPV), le stazioni appaltanti richiedono criteri premianti sempre più stringenti legati alla sostenibilità ambientale (CAM), all'organizzazione del cantiere e alla qualità delle soluzioni tecniche. In questo approfondimento analizziamo come strutturare un'offerta tecnica vincente in linea con le ultime linee guida ANAC e la giurisprudenza amministrativa.",
-    coverImage: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=2070&auto=format&fit=crop",
+    title: "Offerte migliorative negli appalti pubblici: quando una miglioria diventa una variante?",
+    slug: "offerte-migliorative-quando-miglioria-diventa-variante",
+    category: "Normativa e giurisprudenza",
+    excerpt: "Il confine tra miglioramento qualitativo, variante progettuale e prestazioni aggiuntive alla luce del Codice dei contratti pubblici e della giurisprudenza.",
+    content: "Il D.Lgs. 36/2023 (Art. 108) e la giurisprudenza amministrativa tracciano un confine netto tra proposta migliorativa ammissibile e variante progettuale non consentita.\n\nUna miglioria tecnica è legittima quando interviene su aspetti puntuali del progetto posto a base di gara per innalzarne qualità, durabilità, manutenibilità o sostenibilità ambientale (CAM), senza stravolgerne l'impostazione strutturale, funzionale o tipologica.\n\nAl contrario, si configura una variante inammissibile ogni qualvolta la soluzione proposta modifichi gli elementi essenziali dell'opera, alteri le scelte urbanistiche o autorizzative già approvate oppure introduca lavorazioni prive di copertura nei criteri premiali del disciplinare.\n\nUn'analisi rigorosa degli atti di gara consente di calibrare ogni proposta migliorativa massimizzando il punteggio tecnico in totale sicurezza giuridica.",
+    coverImage: "/media/news-art108.jpg",
     publishedAt: "2026-06-15",
-    author: "MBA Progetti"
+    author: "MBA Progetti",
+    readTime: "7 min di lettura",
+    featuredInHome: true,
+    orderHome: 1
   },
   {
     id: "art-02",
-    title: "Calcolare il ribasso ottimale in una gara OEPV",
-    slug: "calcolo-ribasso-ottimale-oepv",
-    category: "Tecnica",
-    excerpt: "Strategie matematiche e formule per massimizzare il punteggio complessivo senza rischiare il giudizio di anomalia dell'offerta.",
-    content: "Nelle gare a offerta economicamente più vantaggiosa, l'equilibrio tra punteggio tecnico ed economico è determinante per la vittoria. Attraverso l'uso di simulatori di calcolo basati sulle quattro formule ministeriali più diffuse (bilineare, concava, lineare ed interpolazione), è possibile individuare il ribasso 'punto di svolta' che garantisce la massima resa senza intaccare la sostenibilità dell'opera.",
-    coverImage: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop",
+    title: "Come si vince una gara d'appalto? Il metodo prima delle migliorie.",
+    slug: "come-si-vince-gara-appalto-metodo-prima-delle-migliorie",
+    category: "Strategie di gara",
+    excerpt: "Dall'analisi del disciplinare alla progettazione dell'offerta tecnica, il ruolo della strategia nella costruzione di un'offerta competitiva.",
+    content: "Prima ancora di ideare le singole soluzioni migliorative, una gara OEPV si vince attraverso il metodo di lettura del disciplinare e l'organizzazione dell'offerta.\n\nOgni criterio e sub-criterio di valutazione esprime una priorità della stazione appaltante: distribuire correttamente l'impegno progettuale in base ai pesi ponderali evita di sprecare risorse su capitoli a basso rendimento.\n\nAltrettanto decisiva è la leggibilità degli elaborati: tavole comparative chiare, schemi operativi e relazioni tecniche coerenti con la numerazione del bando mettono la commissione giudicatrice nelle condizioni di attribuire il massimo punteggio senza ambiguità.",
+    coverImage: "/media/news-offerta-tecnica.jpg",
     publishedAt: "2026-05-20",
-    author: "Ing. Andrea Masucci"
+    author: "MBA Progetti",
+    readTime: "5 min di lettura",
+    featuredInHome: true,
+    orderHome: 2
   },
   {
     id: "art-03",
-    title: "BIM e gare d'appalto: vantaggi concreti nelle offerte migliorie",
-    slug: "bim-gare-d-appalto-vantaggi-offerte-migliorie",
-    category: "BIM",
-    excerpt: "Come la modellazione informativa BIM migliora la chiarezza dell'offerta tecnica e facilita la valutazione da parte della commissione giudicatrice.",
-    content: "L'adozione della metodologia Building Information Modeling (BIM) nell'elaborazione delle migliorie tecniche consente di rilevare precocemente le interferenze (clash detection), simulare le fasi di cantiere (4D) e calcolare con estrema precisione i costi e le quantità dei materiali (5D). La presentazione di elaborati BIM-based costituisce un elemento distintivo di altissimo valore percepito per la commissione di gara.",
-    coverImage: "https://images.unsplash.com/photo-1503387762-592dea58ef23?q=80&w=2070&auto=format&fit=crop",
+    title: "Quanto ribassare in una gara d'appalto? Il rapporto tra punteggio economico e margine d'impresa.",
+    slug: "quanto-ribassare-gara-appalto-punteggio-economico-margine",
+    category: "Analisi economica",
+    excerpt: "Come le formule di attribuzione del punteggio economico influenzano la strategia di ribasso e la sostenibilità dell'offerta.",
+    content: "Nelle gare aggiudicate secondo il criterio dell'offerta economicamente più vantaggiosa, il ribasso economico va calibrato in funzione della formula prevista dal disciplinare (bilineare, concava, lineare o interpolazione).\n\nLe formule non lineari, come la bilineare con soglia di sbarramento, riducono drasticamente il vantaggio marginale dei ribassi più spinti oltre la media: spingersi oltre il punto di flesso erode il margine operativo dell'impresa a fronte di pochi decimi di punto guadagnati.\n\nSimulare preventivamente gli scenari di gara consente di individuare l'equilibrio ottimale tra competitività economica, sostenibilità dei costi delle migliorie e marginalità del cantiere.",
+    coverImage: "/media/news-ribasso.jpg",
     publishedAt: "2026-04-10",
-    author: "MBA Progetti"
+    author: "MBA Progetti",
+    readTime: "5 min di lettura",
+    featuredInHome: true,
+    orderHome: 3
   }
 ];

@@ -1,13 +1,20 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Calculator, BookOpen, X, CalendarBlank, User } from '@phosphor-icons/react';
-import { Link } from 'react-router-dom';
-import Simulatore from '../components/Simulatore';
+import { ArrowUpRight, X, CalendarBlank, User } from '@phosphor-icons/react';
 import { type Article } from '../data/articles';
 import { getStoredArticles } from '../lib/contentStore';
 
+const NEWS_CATEGORIES = [
+  'Tutti',
+  'Normativa e giurisprudenza',
+  'Strategie di gara',
+  'Analisi economica',
+  'Aggiudicazioni e risultati',
+] as const;
+
 export default function Risorse() {
   const [articleList, setArticleList] = useState<Article[]>(getStoredArticles);
+  const [selectedCategory, setSelectedCategory] = useState<string>('Tutti');
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
 
   useEffect(() => {
@@ -18,139 +25,186 @@ export default function Risorse() {
     return () => window.removeEventListener('mba_articles_updated', handleUpdate);
   }, []);
 
+  const filteredArticles = useMemo(() => {
+    if (selectedCategory === 'Tutti') return articleList;
+    return articleList.filter((article) => {
+      if (article.category === selectedCategory) return true;
+      if (selectedCategory === 'Normativa e giurisprudenza' && article.category === 'Normativa') return true;
+      if (selectedCategory === 'Strategie di gara' && (article.category === 'Tecnica' || article.category === 'BIM')) return true;
+      if (selectedCategory === 'Aggiudicazioni e risultati' && article.category === 'Case Study') return true;
+      return false;
+    });
+  }, [articleList, selectedCategory]);
+
+  const featuredArticle = filteredArticles[0] ?? null;
+  const secondaryArticles = filteredArticles.slice(1);
+
   return (
-    <div className="bg-white selection:bg-navy selection:text-white">
-      
-      {/* ── HERO ── */}
-      <section className="relative h-[44vh] min-h-[320px] sm:h-[52vh] w-full flex items-center justify-center overflow-hidden bg-[#1B2A4A] font-outfit">
-        <div className="absolute inset-0 z-0">
-          <img 
-            src="https://images.unsplash.com/photo-1434626881859-194d67b2b86f?q=80&w=2070&auto=format&fit=crop" 
-            className="w-full h-full object-cover object-center" 
-            alt="Risorse e News MBA Progetti"
-          />
-          <div className="absolute inset-0 bg-[#1B2A4A]/60 mix-blend-multiply" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#1B2A4A]/80 via-[#1B2A4A]/40 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-16 sm:h-24 bg-gradient-to-b from-transparent via-white/40 to-white pointer-events-none" />
+    <div className="bg-white selection:bg-navy selection:text-white font-outfit">
+
+      {/* ── EDITORIAL HEADER + FILTRI CATEGORIA ── */}
+      <section className="pt-28 sm:pt-36 pb-8 px-6 max-w-7xl mx-auto">
+        <div className="w-6 h-[2px] bg-[#F5C400] mb-4" />
+        <span className="text-[#7b869d] text-[11px] font-medium uppercase tracking-[0.2em] block mb-2">
+          APPROFONDIMENTI
+        </span>
+        <h1 className="text-[#1B2A4A] text-4xl sm:text-5xl md:text-[52px] font-bold tracking-tight leading-[1.08] mb-3">
+          MBA News.
+        </h1>
+        <p className="text-[#3d4a66] text-[15px] sm:text-base font-normal max-w-[62ch] leading-[1.65] mb-10">
+          Normativa, strategie e prospettive sugli appalti pubblici.
+        </p>
+
+        {/* Tabs Categorie */}
+        <div className="flex flex-wrap items-center gap-1 sm:gap-2 pb-4 border-b border-[#dfe3ea]">
+          {NEWS_CATEGORIES.map((category) => {
+            const isActive = selectedCategory === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                onClick={() => setSelectedCategory(category)}
+                className={`px-3.5 py-2 text-xs sm:text-[13px] rounded-[2px] transition-colors cursor-pointer ${
+                  isActive
+                    ? 'bg-[#F5C400] text-[#1B2A4A] font-semibold'
+                    : 'text-[#3d4a66] hover:text-[#1B2A4A] hover:bg-[#f8f9fb] font-normal'
+                }`}
+              >
+                {category}
+              </button>
+            );
+          })}
         </div>
-        <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
-           <motion.div
-             initial={{ opacity: 0, y: 18 }}
-             animate={{ opacity: 1, y: 0 }}
-             transition={{ duration: 0.8 }}
-           >
-             <span className="text-white/95 text-xs sm:text-[13px] font-medium uppercase tracking-[0.25em] mb-2.5 block">
-               TOOLBOX PER LE IMPRESE
-             </span>
-             <h1 className="text-white text-4xl sm:text-5xl md:text-[56px] font-bold uppercase tracking-[0.04em] leading-[1.05] drop-shadow-sm">
-                RISORSE &amp; NEWS
-             </h1>
-           </motion.div>
-        </div>
       </section>
 
-      {/* ── INTRO / SELECTION ── */}
-      <section className="py-16 md:py-24 px-6 max-w-7xl mx-auto">
-         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-bg-neutral p-8 sm:p-12 rounded-[2px] border border-[#1b2a4a]/10 group hover:border-[#F5C400] transition-all duration-300 shadow-xs">
-               <Calculator size={44} weight="regular" className="text-[#F5C400] mb-6 group-hover:scale-110 transition-transform" />
-               <h3 className="text-[#1b2a4a] text-2xl sm:text-3xl font-bold uppercase tracking-[0.05em] mb-3">Calcolo Ribasso</h3>
-               <p className="text-[#3d4a66] text-[16px] font-normal leading-[1.7] mb-8 max-w-[62ch]">Simula il punteggio economico ottenibile in funzione del ribasso offerto.</p>
-               <a href="#calculator" className="border border-[#1b2a4a]/25 hover:border-[#F5C400] text-[#1b2a4a] hover:text-[#F5C400] px-[26px] py-[15px] rounded-[2px] text-[11px] font-medium uppercase tracking-[0.2em] transition-colors inline-flex items-center justify-between min-w-[240px] shadow-2xs">
-                 <span>Vai allo strumento</span>
-                 <span>&gt;</span>
-               </a>
-            </div>
-            <div className="bg-bg-neutral p-8 sm:p-12 rounded-[2px] border border-[#1b2a4a]/10 group hover:border-[#F5C400] transition-all duration-300 shadow-xs">
-               <BookOpen size={44} weight="regular" className="text-[#F5C400] mb-6 group-hover:scale-110 transition-transform" />
-               <h3 className="text-[#1b2a4a] text-2xl sm:text-3xl font-bold uppercase tracking-[0.05em] mb-3">Approfondimenti</h3>
-               <p className="text-[#3d4a66] text-[16px] font-normal leading-[1.7] mb-8 max-w-[62ch]">Articoli e aggiornamenti su normativa, tecniche e strategie per le gare OEPV.</p>
-               <a href="#articles" className="border border-[#1b2a4a]/25 hover:border-[#F5C400] text-[#1b2a4a] hover:text-[#F5C400] px-[26px] py-[15px] rounded-[2px] text-[11px] font-medium uppercase tracking-[0.2em] transition-colors inline-flex items-center justify-between min-w-[240px] shadow-2xs">
-                 <span>Leggi gli articoli</span>
-                 <span>&gt;</span>
-               </a>
-            </div>
-         </div>
-      </section>
-
-      {/* ── CALCULATOR ── */}
-      <section id="calculator" className="py-16 md:py-24 bg-white border-t border-[#dfe3ea]">
-         <div className="max-w-7xl mx-auto px-6">
-            <div className="mb-12 md:mb-16">
-               <span className="bg-[#F5C400] text-white text-[13px] font-medium uppercase tracking-[0.2em] px-2.5 py-1 rounded-[2px] inline-block mb-3 shadow-xs">
-                  SIMULATORE OEPV
-               </span>
-               <h2 className="text-[#1b2a4a] text-2xl sm:text-3xl md:text-[32px] font-bold uppercase tracking-[0.05em] leading-[1.12] mb-4">
-                  CALCOLO DEL RIBASSO ECONOMICO
-               </h2>
-               <p className="text-[#3d4a66] text-[16px] font-normal max-w-[62ch] leading-[1.7]">
-                  Nelle gare d'appalto OEPV, il punteggio economico viene calcolato applicando formule matematiche definite dal disciplinare. Questo strumento consente di simulare il punteggio economico ottenibile in funzione del ribasso offerto, per le quattro formule più utilizzate nelle gare pubbliche italiane.
-               </p>
-            </div>
-
-            <Simulatore />
-         </div>
-      </section>
-
-      {/* ── ARTICLES (DYNAMIC FROM ARTICLES DATA STORE) ── */}
-      <section id="articles" className="py-16 md:py-24 bg-bg-neutral/40 border-t border-[#dfe3ea]">
-         <div className="max-w-7xl mx-auto px-6">
-            <div className="mb-12 md:mb-16 text-center">
-               <span className="bg-[#F5C400] text-white text-[13px] font-medium uppercase tracking-[0.2em] px-2.5 py-1 rounded-[2px] inline-block mb-3 shadow-xs">
-                  APPROFONDIMENTI TECNICI
-               </span>
-               <h2 className="text-[#1b2a4a] text-2xl sm:text-3xl md:text-[32px] font-bold uppercase tracking-[0.05em] leading-[1.12] mb-3">
-                  AGGIORNAMENTI DALLO STUDIO
-               </h2>
-               <p className="text-[#3d4a66] text-[16px] font-normal max-w-[62ch] mx-auto leading-[1.7]">
-                  Gare aggiudicate, novità normative sul codice dei contratti e strumenti tecnici per le imprese.
-               </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-               {articleList.map((article) => (
-                  <ArticleCard 
-                     key={article.id}
-                     article={article}
-                     onClick={() => setSelectedArticle(article)}
+      {/* ── ELENCO ARTICOLI ── */}
+      <section className="pb-20 sm:pb-28 px-6 max-w-7xl mx-auto">
+        {filteredArticles.length === 0 ? (
+          <div className="py-16 text-center border border-[#dfe3ea] rounded-[2px] bg-[#f8f9fb]">
+            <p className="text-[#3d4a66] text-base">
+              Nessun articolo disponibile per questa categoria al momento.
+            </p>
+          </div>
+        ) : (
+          <>
+            {/* Articolo Principale in Evidenza (01) */}
+            {featuredArticle && (
+              <article
+                onClick={() => setSelectedArticle(featuredArticle)}
+                className="group cursor-pointer grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center py-6 pb-12 border-b border-[#dfe3ea]"
+              >
+                <div className="lg:col-span-6 overflow-hidden rounded-[2px] bg-[#f4f6f9] aspect-[16/10]">
+                  <img
+                    src={featuredArticle.coverImage}
+                    alt={featuredArticle.title}
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
                   />
-               ))}
-            </div>
-         </div>
+                </div>
+                <div className="lg:col-span-6 flex flex-col justify-between">
+                  <div>
+                    <span className="text-[#7b869d] text-[11px] font-medium uppercase tracking-[0.2em] block mb-3">
+                      01 / {featuredArticle.category}
+                    </span>
+                    <h2 className="text-[#1B2A4A] text-2xl sm:text-[28px] lg:text-[30px] font-bold leading-[1.2] mb-4 group-hover:text-[#F5C400] transition-colors">
+                      {featuredArticle.title}
+                    </h2>
+                    <p className="text-[#3d4a66] text-[15px] sm:text-base font-normal leading-[1.65] mb-8 max-w-[56ch]">
+                      {featuredArticle.excerpt}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-4 border-t border-[#dfe3ea]/70">
+                    <span className="text-[#7b869d] text-xs font-normal">
+                      {featuredArticle.readTime || '5 min di lettura'}
+                    </span>
+                    <span className="w-9 h-9 bg-[#F5C400] text-[#1B2A4A] flex items-center justify-center rounded-[2px] group-hover:bg-[#1B2A4A] group-hover:text-white transition-colors">
+                      <ArrowUpRight size={16} weight="bold" />
+                    </span>
+                  </div>
+                </div>
+              </article>
+            )}
+
+            {/* Articoli Successivi (02, 03, ...) in Griglia a 2 Colonne */}
+            {secondaryArticles.length > 0 && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12 pt-12">
+                {secondaryArticles.map((article, idx) => {
+                  const num = String(idx + 2).padStart(2, '0');
+                  return (
+                    <article
+                      key={article.id}
+                      onClick={() => setSelectedArticle(article)}
+                      className="group cursor-pointer flex flex-col justify-between"
+                    >
+                      <div>
+                        <div className="overflow-hidden rounded-[2px] bg-[#f4f6f9] aspect-[16/10] mb-5">
+                          <img
+                            src={article.coverImage}
+                            alt={article.title}
+                            className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
+                          />
+                        </div>
+                        <span className="text-[#7b869d] text-[11px] font-medium uppercase tracking-[0.2em] block mb-2.5">
+                          {num} / {article.category}
+                        </span>
+                        <h3 className="text-[#1B2A4A] text-xl sm:text-[22px] font-bold leading-[1.25] mb-3 group-hover:text-[#F5C400] transition-colors">
+                          {article.title}
+                        </h3>
+                        <p className="text-[#3d4a66] text-[15px] font-normal leading-[1.65] mb-6 line-clamp-3">
+                          {article.excerpt}
+                        </p>
+                      </div>
+
+                      <div className="flex items-center justify-between pt-4 border-t border-[#dfe3ea]/70">
+                        <span className="text-[#7b869d] text-xs font-normal">
+                          {article.readTime || '5 min di lettura'}
+                        </span>
+                        <span className="w-9 h-9 bg-[#F5C400] text-[#1B2A4A] flex items-center justify-center rounded-[2px] group-hover:bg-[#1B2A4A] group-hover:text-white transition-colors">
+                          <ArrowUpRight size={16} weight="bold" />
+                        </span>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </>
+        )}
       </section>
 
       {/* ── ARTICLE FULL MODAL ── */}
       <AnimatePresence>
         {selectedArticle && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 bg-navy/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
             onClick={() => setSelectedArticle(null)}
           >
-            <motion.div 
+            <motion.div
               initial={{ scale: 0.95, y: 20 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.95, y: 20 }}
-              className="bg-white max-w-3xl w-full p-8 sm:p-12 relative my-auto shadow-2xl max-h-[90vh] overflow-y-auto rounded-[1px]"
+              className="bg-white max-w-3xl w-full p-8 sm:p-12 relative my-auto shadow-2xl max-h-[90vh] overflow-y-auto rounded-[2px]"
               onClick={(e) => e.stopPropagation()}
             >
-              <button 
+              <button
                 onClick={() => setSelectedArticle(null)}
-                className="absolute top-6 right-6 text-navy/40 hover:text-navy transition-colors p-2"
+                className="absolute top-6 right-6 text-navy/40 hover:text-navy transition-colors p-2 cursor-pointer"
+                aria-label="Chiudi articolo"
               >
                 <X size={24} />
               </button>
 
-              <span className="bg-[#F5C400] text-white text-[10px] font-bold uppercase tracking-[0.25em] px-3.5 py-1 rounded-[1px] inline-block mb-3 shadow-xs font-outfit">
+              <span className="bg-[#F5C400] text-white text-[10px] font-bold uppercase tracking-[0.25em] px-3.5 py-1 rounded-[1px] inline-block mb-3 shadow-xs">
                 {selectedArticle.category}
               </span>
-              <h2 className="text-navy text-2xl sm:text-3xl md:text-4xl font-extrabold uppercase tracking-tight mb-5 leading-tight font-outfit">
+              <h2 className="text-navy text-2xl sm:text-3xl md:text-4xl font-extrabold uppercase tracking-tight mb-5 leading-tight">
                 {selectedArticle.title}
               </h2>
 
-              <div className="flex items-center gap-6 text-[#7b869d] text-xs font-medium uppercase tracking-[0.15em] border-y border-[#1b2a4a]/10 py-4 mb-8 font-outfit">
+              <div className="flex flex-wrap items-center gap-6 text-[#7b869d] text-xs font-medium uppercase tracking-[0.15em] border-y border-[#1b2a4a]/10 py-4 mb-8">
                 <span className="flex items-center gap-2">
                   <CalendarBlank size={16} className="text-[#F5C400]" /> {selectedArticle.publishedAt}
                 </span>
@@ -163,14 +217,14 @@ export default function Risorse() {
                 <img src={selectedArticle.coverImage} alt={selectedArticle.title} className="w-full h-full object-cover" />
               </div>
 
-              <p className="text-[#3d4a66] font-normal leading-[1.7] text-base mb-8 whitespace-pre-line font-outfit">
+              <p className="text-[#3d4a66] font-normal leading-[1.7] text-base mb-8 whitespace-pre-line">
                 {selectedArticle.content}
               </p>
 
               <div className="pt-6 border-t border-[#1b2a4a]/10 flex justify-end">
-                <button 
+                <button
                   onClick={() => setSelectedArticle(null)}
-                  className="border border-[#1b2a4a]/30 hover:border-[#F5C400] text-[#1b2a4a] hover:text-[#F5C400] px-6 py-3 rounded-[2px] text-[11px] font-medium uppercase tracking-[0.2em] transition-colors font-outfit"
+                  className="border border-[#1b2a4a]/30 hover:border-[#F5C400] text-[#1b2a4a] hover:text-[#F5C400] px-6 py-3 rounded-[2px] text-[11px] font-medium uppercase tracking-[0.2em] transition-colors cursor-pointer"
                 >
                   Chiudi Articolo
                 </button>
@@ -180,58 +234,6 @@ export default function Risorse() {
         )}
       </AnimatePresence>
 
-      {/* ── BANNER CONTATTI ── */}
-      <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto border-t border-[#1b2a4a]/10">
-        <div className="mb-4">
-          <span className="bg-[#F5C400] text-white text-[13px] font-medium uppercase tracking-[0.2em] px-3.5 py-1 rounded-[2px] inline-block font-outfit">
-            CONTATTI
-          </span>
-        </div>
-        <div className="bg-[#F9FBFC] border-l-4 border-[#F5C400] p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div>
-            <h3 className="text-[#1b2a4a] text-xl sm:text-2xl md:text-[28px] font-semibold uppercase tracking-tight font-outfit">
-              HAI BISOGNO DI UN'ANALISI SPECIFICA PER UNA GARA?
-            </h3>
-            <p className="text-[#3d4a66] text-base font-outfit mt-2 leading-[1.7]">
-              Parla con il team di MBA Progetti: valutiamo insieme bando e disciplinare.
-            </p>
-          </div>
-          <Link
-            to="/contatti"
-            className="bg-[#1b2a4a] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-[26px] py-[15px] min-w-[240px] hover:bg-[#F5C400] transition-colors inline-flex items-center justify-between rounded-[2px] shrink-0 font-outfit"
-          >
-            <span>PARLA CON GLI ESPERTI</span>
-            <span>&gt;</span>
-          </Link>
-        </div>
-      </section>
-
-    </div>
-  );
-}
-
-function ArticleCard({ article, onClick }: { article: Article; onClick: () => void }) {
-  return (
-    <div 
-      onClick={onClick}
-      className="bg-white group cursor-pointer shadow-xs hover:shadow-md transition-all duration-300 overflow-hidden border border-[#1b2a4a]/10 rounded-[2px]"
-    >
-       <div className="aspect-[4/3] overflow-hidden bg-neutral-100">
-          <img 
-            src={article.coverImage} 
-            className="w-full h-full object-cover group-hover:scale-105 transition-all duration-700" 
-            alt={article.title} 
-          />
-       </div>
-       <div className="p-6 sm:p-7">
-          <span className="text-[#F5C400] text-[12px] font-medium uppercase tracking-[0.15em] mb-2 block font-outfit">{article.category}</span>
-          <h4 className="text-[#1b2a4a] text-[18px] font-semibold uppercase tracking-tight mb-3 group-hover:text-[#F5C400] transition-colors line-clamp-2 font-outfit">{article.title}</h4>
-          <p className="text-[#3d4a66] text-[15px] font-normal leading-[1.65] mb-6 line-clamp-3 font-outfit">{article.excerpt}</p>
-          <div className="flex items-center gap-2 text-[#1b2a4a] font-medium text-[11px] uppercase tracking-[0.2em] group-hover:text-[#F5C400] transition-colors font-outfit">
-             <span>Leggi Articolo</span>
-             <span className="text-sm font-semibold transition-transform group-hover:translate-x-1">&gt;</span>
-          </div>
-       </div>
     </div>
   );
 }
