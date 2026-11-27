@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, X, CalendarBlank, User } from '@phosphor-icons/react';
+import { useNavigate } from 'react-router-dom';
+import { ArrowUpRight } from '@phosphor-icons/react';
 import { type Article } from '../data/articles';
 import { getStoredArticles } from '../lib/contentStore';
 
@@ -13,9 +13,9 @@ const NEWS_CATEGORIES = [
 ] as const;
 
 export default function Risorse() {
+  const navigate = useNavigate();
   const [articleList, setArticleList] = useState<Article[]>(getStoredArticles);
   const [selectedCategory, setSelectedCategory] = useState<string>('Tutti');
-  const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
 
   useEffect(() => {
     const handleUpdate = () => {
@@ -90,7 +90,7 @@ export default function Risorse() {
             {/* Articolo Principale in Evidenza (01) */}
             {featuredArticle && (
               <article
-                onClick={() => setSelectedArticle(featuredArticle)}
+                onClick={() => navigate(`/news/${featuredArticle.slug}`)}
                 className="group cursor-pointer grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center py-6 pb-12 border-b border-[#dfe3ea]"
               >
                 <div className="lg:col-span-6 overflow-hidden rounded-[2px] bg-[#f4f6f9] aspect-[16/10]">
@@ -133,7 +133,7 @@ export default function Risorse() {
                   return (
                     <article
                       key={article.id}
-                      onClick={() => setSelectedArticle(article)}
+                      onClick={() => navigate(`/news/${article.slug}`)}
                       className="group cursor-pointer flex flex-col justify-between"
                     >
                       <div>
@@ -171,68 +171,6 @@ export default function Risorse() {
           </>
         )}
       </section>
-
-      {/* ── ARTICLE FULL MODAL ── */}
-      <AnimatePresence>
-        {selectedArticle && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-navy/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
-            onClick={() => setSelectedArticle(null)}
-          >
-            <motion.div
-              initial={{ scale: 0.95, y: 20 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.95, y: 20 }}
-              className="bg-white max-w-3xl w-full p-8 sm:p-12 relative my-auto shadow-2xl max-h-[90vh] overflow-y-auto rounded-[2px]"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                onClick={() => setSelectedArticle(null)}
-                className="absolute top-6 right-6 text-navy/40 hover:text-navy transition-colors p-2 cursor-pointer"
-                aria-label="Chiudi articolo"
-              >
-                <X size={24} />
-              </button>
-
-              <span className="bg-[#F5C400] text-white text-[10px] font-bold uppercase tracking-[0.25em] px-3.5 py-1 rounded-[1px] inline-block mb-3 shadow-xs">
-                {selectedArticle.category}
-              </span>
-              <h2 className="text-navy text-2xl sm:text-3xl md:text-4xl font-extrabold uppercase tracking-tight mb-5 leading-tight">
-                {selectedArticle.title}
-              </h2>
-
-              <div className="flex flex-wrap items-center gap-6 text-[#7b869d] text-xs font-medium uppercase tracking-[0.15em] border-y border-[#1b2a4a]/10 py-4 mb-8">
-                <span className="flex items-center gap-2">
-                  <CalendarBlank size={16} className="text-[#F5C400]" /> {selectedArticle.publishedAt}
-                </span>
-                <span className="flex items-center gap-2">
-                  <User size={16} className="text-[#F5C400]" /> {selectedArticle.author || 'Redazione MBA'}
-                </span>
-              </div>
-
-              <div className="aspect-video mb-8 overflow-hidden bg-neutral-100 rounded-[2px]">
-                <img src={selectedArticle.coverImage} alt={selectedArticle.title} className="w-full h-full object-cover" />
-              </div>
-
-              <p className="text-[#3d4a66] font-normal leading-[1.7] text-base mb-8 whitespace-pre-line">
-                {selectedArticle.content}
-              </p>
-
-              <div className="pt-6 border-t border-[#1b2a4a]/10 flex justify-end">
-                <button
-                  onClick={() => setSelectedArticle(null)}
-                  className="border border-[#1b2a4a]/30 hover:border-[#F5C400] text-[#1b2a4a] hover:text-[#F5C400] px-6 py-3 rounded-[2px] text-[11px] font-medium uppercase tracking-[0.2em] transition-colors cursor-pointer"
-                >
-                  Chiudi Articolo
-                </button>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
     </div>
   );

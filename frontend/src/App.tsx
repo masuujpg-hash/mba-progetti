@@ -7,6 +7,7 @@ import Servizi from './pages/Servizi';
 import Portfolio from './pages/Portfolio';
 import ProjectDetail from './pages/ProjectDetail';
 import Risorse from './pages/Risorse';
+import NewsDetail from './pages/NewsDetail';
 import Contatti from './pages/Contatti';
 import SimulatorePage from './pages/SimulatorePage';
 import Admin from './pages/Admin';
@@ -38,6 +39,7 @@ function App() {
           <Route path="portfolio/:id" element={<ProjectDetail />} />
           <Route path="risorse" element={<Risorse />} />
           <Route path="news" element={<Risorse />} />
+          <Route path="news/:slug" element={<NewsDetail />} />
           <Route path="simulatore" element={<SimulatorePage />} />
           <Route path="contatti" element={<Contatti />} />
           <Route path="privacy" element={<Privacy />} />
