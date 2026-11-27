@@ -290,11 +290,11 @@ export default function Rilievi() {
         </div>
       </section>
 
-      {/* 4D: BENI STORICI */}
+      {/* 4D: PATRIMONIO */}
       <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto border-t border-[#dfe3ea]">
         <div className="mb-4">
           <span className="bg-[#F5C400] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-3.5 py-1 rounded-[1px] inline-block shadow-2xs">
-            BENI STORICI
+            PATRIMONIO
           </span>
         </div>
         <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-[0.04em] leading-[1.15] mb-8">
@@ -303,10 +303,7 @@ export default function Rilievi() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-4 text-[#3d4a66] text-base md:text-[17px] font-normal leading-[1.65] max-w-[62ch] order-2 lg:order-1">
             <p>
-              Mappatura tecnica di lesioni, degrado cromatico, macchie di umidità e vegetazione su prospetti ed edifici storici vincolati.
-            </p>
-            <p>
-              Restituzione di <strong className="text-[#1B2A4A] font-bold">ortofotomappe ad altissima risoluzione</strong> scalate e georeferenziate e tour virtuali 360° a supporto dei progetti di restauro.
+              Laser scanner e fotogrammetria da drone si integrano in <strong className="text-[#1B2A4A] font-bold">modelli 3D texturizzati</strong> che restituiscono forma, materiali e stato di conservazione, base per la <strong className="text-[#1B2A4A] font-bold">mappatura del degrado</strong> e per il progetto di restauro.
             </p>
           </div>
           <div className="lg:col-span-6 order-1 lg:order-2 flex items-center justify-center bg-white">
@@ -339,10 +336,7 @@ export default function Rilievi() {
           </div>
           <div className="lg:col-span-6 space-y-4 text-[#3d4a66] text-base md:text-[17px] font-normal leading-[1.65] max-w-[62ch]">
             <p>
-              Organizzazione di <strong className="text-[#1B2A4A] font-bold">dataset vettoriali 2D/3D e nuvole di punti</strong> pronti per l'integrazione immediata nei flussi aziendali di progettazione e cantiere.
-            </p>
-            <p>
-              Piante, prospetti, sezioni e mappature materiche e del degrado consegnati nei formati standard per studi tecnici, imprese e stazioni appaltanti.
+              Piante, prospetti e sezioni vettoriali sono ricavati dalla nuvola di punti e <strong className="text-[#1B2A4A] font-bold">verificati per sovrapposizione</strong>: ogni elaborato corrisponde al costruito, compresi gli spessori murari e gli ambienti non visibili.
             </p>
           </div>
         </div>
