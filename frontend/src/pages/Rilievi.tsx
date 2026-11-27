@@ -309,14 +309,12 @@ export default function Rilievi() {
               Restituzione di <strong className="text-[#1B2A4A] font-bold">ortofotomappe ad altissima risoluzione</strong> scalate e georeferenziate e tour virtuali 360° a supporto dei progetti di restauro.
             </p>
           </div>
-          <div className="lg:col-span-6 order-1 lg:order-2">
-            <div className="rounded-[2px] overflow-hidden border border-[#dfe3ea] shadow-xs">
-              <img
-                src="/media/rilievi_portfolio/tavola_10_nuvola_punti.png"
-                alt="Rilievo Beni Storici e Complessi Monumentali"
-                className="w-full h-auto max-h-[320px] object-cover"
-              />
-            </div>
+          <div className="lg:col-span-6 order-1 lg:order-2 flex items-center justify-center bg-white">
+            <img
+              src="/media/rilievi-archeologia.jpg"
+              alt="Rilievo Beni Storici e Complessi Monumentali"
+              className="w-full max-w-[460px] h-auto max-h-[340px] object-contain"
+            />
           </div>
         </div>
       </section>
@@ -332,14 +330,12 @@ export default function Rilievi() {
           DALLA NUVOLA AL DISEGNO
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div className="lg:col-span-6">
-            <div className="rounded-[2px] overflow-hidden border border-[#dfe3ea] shadow-xs">
-              <img
-                src="/media/rilievi_portfolio/tavola_14_sezioni_cad.png"
-                alt="Restituzione CAD 2D e Sezioni da Nuvola di Punti"
-                className="w-full h-auto max-h-[320px] object-cover"
-              />
-            </div>
+          <div className="lg:col-span-6 flex items-center justify-center bg-white">
+            <img
+              src="/media/rilievi-nuvola-disegno.jpg"
+              alt="Restituzione CAD 2D e Sezioni da Nuvola di Punti"
+              className="w-full max-w-[480px] h-auto max-h-[340px] object-contain"
+            />
           </div>
           <div className="lg:col-span-6 space-y-4 text-[#3d4a66] text-base md:text-[17px] font-normal leading-[1.65] max-w-[62ch]">
             <p>
