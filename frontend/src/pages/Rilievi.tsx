@@ -7,26 +7,26 @@ export default function Rilievi() {
     {
       step: '01',
       icon: Crosshair,
-      title: 'Pianificazione & Rete GCP',
-      desc: 'Sopralluogo e posizionamento dei capisaldi topografici georeferenziati con antenna GNSS.',
+      title: 'PIANIFICAZIONE',
+      desc: 'Sopralluogo e capisaldi georeferenziati con antenna GNSS',
     },
     {
       step: '02',
       icon: Scan,
-      title: 'Acquisizione Multimodale',
-      desc: 'Scansioni laser 3D a terra e voli fotogrammetrici con drone ad alta quota.',
+      title: 'ACQUISIZIONE',
+      desc: 'Scansioni laser a terra e voli fotogrammetrici',
     },
     {
       step: '03',
       icon: Compass,
-      title: 'Processamento & Registrazione',
-      desc: 'Unione delle scansioni millimetriche, pulizia nuvole di punti e validazione dei dati.',
+      title: 'REGISTRAZIONE',
+      desc: 'Unione delle scansioni, pulizia della nuvola e validazione',
     },
     {
       step: '04',
       icon: FileText,
-      title: 'Restituzione Vettoriale & BIM',
-      desc: 'Estrazione degli elaborati grafici 2D, mappatura del degrado ed eventuale modellazione 3D.',
+      title: 'RESTITUZIONE',
+      desc: 'Elaborati 2D, mappatura del degrado e modello 3D',
     },
   ];
 
@@ -348,46 +348,54 @@ export default function Rilievi() {
         </div>
       </section>
 
-      {/* ── 5. WORKFLOW IN 4 FASI ── */}
+      {/* ── 5. METODO: DAL SOPRALLUOGO ALLA RESTITUZIONE ── */}
       <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto border-t border-[#dfe3ea]">
         <div className="mb-4">
           <span className="bg-[#F5C400] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-3.5 py-1 rounded-[1px] inline-block shadow-2xs">
-            PROCESSO OPERATIVO
+            METODO
           </span>
         </div>
         <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-[0.04em] leading-[1.15] mb-10">
-          IL WORKFLOW DEL RILIEVO INTEGRATO
+          DAL SOPRALLUOGO ALLA RESTITUZIONE
         </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 border-t-2 border-[#F5C400] pt-8 mb-10">
-          {fasiWorkflow.map((item) => {
-            const StepIcon = item.icon;
-            return (
-              <div key={item.step} className="space-y-3">
-                <div className="flex items-center gap-3">
-                  <StepIcon size={22} weight="regular" className="text-[#1B2A4A] shrink-0" />
-                  <span className="text-[#F5C400] font-mono text-xs font-bold tracking-widest">
-                    FASE {item.step}
-                  </span>
+        {/* Timeline orizzontale con icone sopra la linea gialla e pallini gialli */}
+        <div className="relative mb-10">
+          {/* Linea continua su desktop */}
+          <div className="hidden lg:block absolute left-0 right-0 top-[46px] h-[2px] bg-[#F5C400]" />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
+            {fasiWorkflow.map((item) => {
+              const StepIcon = item.icon;
+              return (
+                <div key={item.step} className="relative">
+                  <div className="mb-5">
+                    <StepIcon size={24} weight="regular" className="text-[#1B2A4A]" />
+                  </div>
+                  {/* Pallino giallo sulla linea */}
+                  <div className="relative flex items-center mb-5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#F5C400] relative z-10 shrink-0" />
+                    <span className="lg:hidden flex-1 h-[2px] bg-[#F5C400]" />
+                  </div>
+                  <h3 className="text-[#1B2A4A] text-[14px] font-bold uppercase tracking-[0.08em] mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-[#3d4a66] text-[14px] leading-[1.6]">
+                    {item.desc}
+                  </p>
                 </div>
-                <h3 className="text-[#1B2A4A] text-[15px] font-bold uppercase tracking-[0.05em]">
-                  {item.title}
-                </h3>
-                <p className="text-[#3d4a66] text-[14px] leading-[1.65]">
-                  {item.desc}
-                </p>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-[#dfe3ea]">
           <p className="text-[#3d4a66] text-sm sm:text-[15px]">
-            Vuoi trasformare i dati del rilievo in un modello informativo parametrico?
+            La restituzione in <strong className="font-semibold text-[#1B2A4A]">modello BIM e HBIM</strong> è descritta nella sezione dedicata.
           </p>
           <Link
             to="/servizi/bim"
-            className="border border-[#1B2A4A]/25 hover:border-[#F5C400] text-[#1B2A4A] hover:text-[#F5C400] px-[26px] py-[14px] rounded-[2px] text-[11px] font-medium uppercase tracking-[0.2em] transition-colors inline-flex items-center justify-between gap-4 min-w-[220px] group"
+            className="border border-[#1B2A4A]/25 hover:border-[#F5C400] text-[#1B2A4A] hover:text-[#F5C400] px-[26px] py-[14px] rounded-[2px] text-[11px] font-medium uppercase tracking-[0.2em] transition-colors inline-flex items-center justify-between gap-4 min-w-[220px] shrink-0 group"
           >
             <span>SERVIZI BIM</span>
             <CaretRight size={14} weight="bold" className="group-hover:translate-x-0.5 transition-transform" />
@@ -396,24 +404,24 @@ export default function Rilievi() {
       </section>
 
       {/* ── 6. BANNER CONTATTI ── */}
-      <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto border-t border-[#dfe3ea]">
+      <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto">
         <div className="mb-4">
           <span className="bg-[#F5C400] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-3.5 py-1 rounded-[1px] inline-block shadow-2xs">
             CONTATTI
           </span>
         </div>
-        <div className="bg-[#F9FBFC] border-l-4 border-[#F5C400] p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xs rounded-[2px]">
+        <div className="bg-[#f4f6f9] border-l-4 border-[#F5C400] p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xs rounded-[2px]">
           <div>
-            <h3 className="text-[#1B2A4A] text-xl sm:text-2xl md:text-[28px] font-bold uppercase tracking-[0.04em] leading-[1.15]">
-              HAI BISOGNO DI UN RILIEVO 3D O AEROFOTOGRAMMETRIA?
+            <h3 className="text-[#1B2A4A] text-xl sm:text-2xl md:text-[26px] font-bold uppercase tracking-[0.04em] leading-[1.15]">
+              TI SERVE UN RILIEVO?
             </h3>
-            <p className="text-[#3d4a66] text-base font-normal leading-[1.65] mt-2 max-w-[62ch]">
-              Richiedi un preventivo o uno studio di fattibilità per l'acquisizione metrica del tuo immobile o cantiere.
+            <p className="text-[#3d4a66] text-[15px] sm:text-base font-normal leading-[1.65] mt-2 max-w-[62ch]">
+              Raccontaci l'immobile o il cantiere: valutiamo insieme metodo e tempi di acquisizione.
             </p>
           </div>
           <Link
             to="/contatti"
-            className="bg-[#1B2A4A] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-[26px] py-[15px] hover:bg-[#F5C400] transition-colors inline-flex items-center justify-between gap-4 rounded-[2px] shadow-sm shrink-0 min-w-[240px] group"
+            className="bg-[#1B2A4A] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-[26px] py-[15px] hover:bg-[#F5C400] transition-colors inline-flex items-center justify-between gap-4 rounded-[2px] shadow-sm shrink-0 min-w-[220px] group"
           >
             <span>CONTATTACI</span>
             <CaretRight size={14} weight="bold" className="group-hover:translate-x-0.5 transition-transform" />
