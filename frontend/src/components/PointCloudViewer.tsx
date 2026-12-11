@@ -8,7 +8,7 @@ export default function PointCloudViewer() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch('/media/grosseto-pointcloud.bin')
+    fetch('/media/grosseto-pointcloud.bin?v=2', { cache: 'no-cache' })
       .then((res) => res.arrayBuffer())
       .then((buffer) => {
         if (cancelled) return;
