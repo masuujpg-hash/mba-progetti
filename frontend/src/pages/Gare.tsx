@@ -859,7 +859,7 @@ export default function Gare() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.28, ease: "easeOut" }}
             >
-              <span className="inline-block bg-[#F5C400] text-[#1B2A4A] text-[12px] font-bold uppercase tracking-[0.18em] px-3 py-1 rounded-[2px] mb-3">
+              <span className="sec-tag mb-3">
                 {processSteps[activeStep].tag}
               </span>
               <h3 className="text-[#1B2A4A] text-xl sm:text-2xl md:text-[28px] font-bold uppercase tracking-[0.02em] leading-snug mb-3">
