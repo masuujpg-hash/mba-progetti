@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { CaretRight, Crosshair, Scan, Compass, FileText } from '@phosphor-icons/react';
+import { CaretRight, Crosshair, Scan, Compass, FileText, LinkedinLogo } from '@phosphor-icons/react';
 import PointCloudViewer from '../components/PointCloudViewer';
 
 export default function Rilievi() {
@@ -63,99 +63,113 @@ export default function Rilievi() {
         </div>
       </section>
 
-      {/* ── 2. COLLABORAZIONE CON STUDIO ILARIO DI BUCCIO ── */}
-      <section className="pt-12 sm:pt-16 pb-6 px-6 max-w-7xl mx-auto">
-        <div className="mb-4">
+      {/* ── 2. RILIEVO DIGITALE: COLLABORAZIONE + STRUMENTAZIONE + INTRO ── */}
+      <section className="pt-12 sm:pt-16 pb-12 sm:pb-16 px-6 max-w-7xl mx-auto">
+        <div className="mb-6">
           <span className="sec-tag shadow-2xs">
-            IN COLLABORAZIONE CON
+            RILIEVO DIGITALE
           </span>
         </div>
-        <div className="bg-white border border-[#dfe3ea] p-6 sm:p-8 rounded-[2px] flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-10">
-          <div className="shrink-0 flex items-center justify-center sm:pr-8 sm:border-r sm:border-[#dfe3ea]">
+
+        {/* Fascia Collaborazione Di BIM Engineering (aperta con filetti orizzontali) */}
+        <div className="border-y border-[#dfe3ea] py-7 sm:py-8 flex flex-col md:flex-row md:items-center justify-between gap-6 md:gap-10">
+          <div className="shrink-0 flex items-center">
             <img
               src="/media/logo-di-bim.jpg"
-              alt="Di BiM Engineering"
+              alt="Di BIM Engineering"
               className="h-14 sm:h-16 w-auto object-contain"
             />
           </div>
+
           <div className="flex-1">
             <span className="inline-block text-[#1B2A4A] text-[12px] font-bold uppercase tracking-[0.18em] border-b-2 border-[#F5C400] pb-0.5 mb-2">
               COLLABORAZIONE
             </span>
-            <p className="text-[#3d4a66] text-[16px] sm:text-[17px] font-normal leading-[1.7] w-full">
-              Per le attività di rilievo lo studio collabora con <strong className="text-[#1B2A4A] font-bold">Di BiM Engineering</strong> (studio dell'ing. Ilario Di Buccio), specialista di rilievi e modellazione BIM. Su questi affiancamenti si è consolidato un gruppo di lavoro che consente di gestire insieme ogni fase, dal rilievo al progetto, con un unico interlocutore per la committenza.
+            <p className="text-[#3d4a66] text-[16px] sm:text-[17px] font-normal leading-[1.7]">
+              Grazie a un rapporto di collaborazione decennale con <strong className="text-[#1B2A4A] font-bold">Di BIM Engineering</strong>, studio dell'ing. Ilario Di Buccio, specialista di rilievi e modellazione BIM, lo studio offre un servizio completo: un unico gruppo di lavoro, con competenze complementari, segue il rilievo dall'acquisizione in campo alla consegna degli elaborati.
             </p>
           </div>
+
+          <div className="shrink-0 flex items-center">
+            <a
+              href="https://www.linkedin.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn Di BIM Engineering"
+              className="w-10 h-10 border border-[#dfe3ea] hover:border-[#1B2A4A] bg-white text-[#1B2A4A] hover:bg-[#1B2A4A] hover:text-white flex items-center justify-center rounded-[2px] transition-colors"
+            >
+              <LinkedinLogo size={18} weight="bold" />
+            </a>
+          </div>
         </div>
-      </section>
 
-      {/* ── 3. STRUMENTAZIONE + INTRO ── */}
-      <section className="py-10 sm:py-14 px-6 max-w-7xl mx-auto">
-        <div className="mb-3">
-          <span className="inline-block text-[#1B2A4A] text-[12px] font-bold uppercase tracking-[0.18em] border-b-2 border-[#F5C400] pb-0.5">
-            STRUMENTAZIONE
-          </span>
-        </div>
-
-        {/* Horizontal Strip con i 4 strumenti principali */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 border-y border-[#dfe3ea] mb-12 py-5 bg-white">
-          <div className="flex items-center gap-3.5">
-            <svg className="w-6 h-6 text-[#1B2A4A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M5 8V5h3M16 5h3v3M5 16v3h3M19 16v3h-3" />
-              <circle cx="12" cy="12" r="2" />
-            </svg>
-            <div>
-              <span className="text-[11px] font-bold text-[#1B2A4A] uppercase tracking-[0.08em] block leading-tight">
-                LASER SCANNER 3D
-              </span>
-              <span className="text-xs text-[#7b869d]">Leica BLK360</span>
-            </div>
+        {/* Fascia Strumentazione */}
+        <div className="py-7 sm:py-8 border-b border-[#dfe3ea] mb-12">
+          <div className="mb-4">
+            <span className="inline-block text-[#1B2A4A] text-[12px] font-bold uppercase tracking-[0.18em] border-b-2 border-[#F5C400] pb-0.5">
+              STRUMENTAZIONE
+            </span>
           </div>
 
-          <div className="flex items-center gap-3.5">
-            <svg className="w-6 h-6 text-[#1B2A4A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="8" y1="8" x2="16" y2="16" />
-              <line x1="16" y1="8" x2="8" y2="16" />
-              <circle cx="12" cy="12" r="2" fill="currentColor" />
-              <circle cx="6" cy="6" r="2.5" />
-              <circle cx="18" cy="6" r="2.5" />
-              <circle cx="6" cy="18" r="2.5" />
-              <circle cx="18" cy="18" r="2.5" />
-            </svg>
-            <div>
-              <span className="text-[11px] font-bold text-[#1B2A4A] uppercase tracking-[0.08em] block leading-tight">
-                DRONE
-              </span>
-              <span className="text-xs text-[#7b869d]">DJI Mavic 3 Enterprise RTK</span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-[#dfe3ea]">
+            <div className="flex items-center gap-3.5 lg:pr-6">
+              <svg className="w-6 h-6 text-[#1B2A4A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 8V5h3M16 5h3v3M5 16v3h3M19 16v3h-3" />
+                <circle cx="12" cy="12" r="2" />
+              </svg>
+              <div>
+                <span className="text-[12px] font-bold text-[#1B2A4A] uppercase tracking-[0.08em] block leading-tight">
+                  LASER SCANNER 3D
+                </span>
+                <span className="text-[13px] text-[#7b869d]">Leica BLK360</span>
+              </div>
             </div>
-          </div>
 
-          <div className="flex items-center gap-3.5">
-            <svg className="w-6 h-6 text-[#1B2A4A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="12" cy="9" r="2" />
-              <path d="M8.5 5.5a5 5 0 0 0 0 7M15.5 5.5a5 5 0 0 1 0 7" />
-              <line x1="12" y1="11" x2="12" y2="21" />
-              <line x1="8" y1="21" x2="16" y2="21" />
-            </svg>
-            <div>
-              <span className="text-[11px] font-bold text-[#1B2A4A] uppercase tracking-[0.08em] block leading-tight">
-                GPS TOPOGRAFICO
-              </span>
-              <span className="text-xs text-[#7b869d]">ProTrack</span>
+            <div className="flex items-center gap-3.5 lg:px-6">
+              <svg className="w-6 h-6 text-[#1B2A4A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="8" y1="8" x2="16" y2="16" />
+                <line x1="16" y1="8" x2="8" y2="16" />
+                <circle cx="12" cy="12" r="2" fill="currentColor" />
+                <circle cx="6" cy="6" r="2.5" />
+                <circle cx="18" cy="6" r="2.5" />
+                <circle cx="6" cy="18" r="2.5" />
+                <circle cx="18" cy="18" r="2.5" />
+              </svg>
+              <div>
+                <span className="text-[12px] font-bold text-[#1B2A4A] uppercase tracking-[0.08em] block leading-tight">
+                  DRONE
+                </span>
+                <span className="text-[13px] text-[#7b869d]">DJI Mavic 3 Enterprise RTK</span>
+              </div>
             </div>
-          </div>
 
-          <div className="flex items-center gap-3.5">
-            <svg className="w-6 h-6 text-[#1B2A4A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M4 10h16l-2 5H6l-2-5z" />
-              <path d="M8 18c2.5 2 5.5 2 8 0" />
-              <line x1="12" y1="6" x2="12" y2="10" />
-            </svg>
-            <div>
-              <span className="text-[11px] font-bold text-[#1B2A4A] uppercase tracking-[0.08em] block leading-tight">
-                GEORADAR
-              </span>
-              <span className="text-xs text-[#7b869d]">GPR, indagini del sottosuolo</span>
+            <div className="flex items-center gap-3.5 lg:px-6">
+              <svg className="w-6 h-6 text-[#1B2A4A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="9" r="2" />
+                <path d="M8.5 5.5a5 5 0 0 0 0 7M15.5 5.5a5 5 0 0 1 0 7" />
+                <line x1="12" y1="11" x2="12" y2="21" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+              </svg>
+              <div>
+                <span className="text-[12px] font-bold text-[#1B2A4A] uppercase tracking-[0.08em] block leading-tight">
+                  GPS TOPOGRAFICO
+                </span>
+                <span className="text-[13px] text-[#7b869d]">ProTrack</span>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3.5 lg:pl-6">
+              <svg className="w-6 h-6 text-[#1B2A4A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M4 10h16l-2 5H6l-2-5z" />
+                <path d="M8 18c2.5 2 5.5 2 8 0" />
+                <line x1="12" y1="6" x2="12" y2="10" />
+              </svg>
+              <div>
+                <span className="text-[12px] font-bold text-[#1B2A4A] uppercase tracking-[0.08em] block leading-tight">
+                  GEORADAR
+                </span>
+                <span className="text-[13px] text-[#7b869d]">GPR, indagini del sottosuolo</span>
+              </div>
             </div>
           </div>
         </div>
