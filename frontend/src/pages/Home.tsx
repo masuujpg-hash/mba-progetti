@@ -20,10 +20,10 @@ import {
 import { getHomeProjects, getHomeArticles } from '../lib/contentStore';
 
 const fadeUp = {
-  initial: { opacity: 0, y: 24 },
+  initial: { opacity: 0, y: 32 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-60px' },
-  transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] as const },
+  viewport: { once: true, amount: 0.2 },
+  transition: { duration: 0.75, ease: [0.16, 1, 0.3, 1] as const },
 };
 
 export default function Home() {
@@ -140,9 +140,12 @@ export default function Home() {
       {/* ── 1. CINEMATIC HERO ── */}
       <section className="relative min-h-[85vh] sm:min-h-[90vh] md:min-h-screen w-full flex items-center justify-center overflow-hidden bg-[#1B2A4A]">
         <div className="absolute inset-0 z-0">
-          <img 
+          <motion.img 
             src="/media/header_2.jpg" 
             alt="MBA Progetti Studio Tecnico"
+            initial={{ scale: 1.08 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
             className="w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-[#1B2A4A]/55 mix-blend-multiply" />
@@ -152,40 +155,50 @@ export default function Home() {
 
         {/* Hero Content */}
         <div className="relative z-10 text-center px-5 sm:px-6 max-w-6xl mx-auto pt-36 sm:pt-44 md:pt-52 pb-16 sm:pb-20 flex flex-col items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col items-center w-full"
-          >
+          <div className="flex flex-col items-center w-full">
             {/* Titolo leggero, grande e arioso su una sola riga */}
-            <h1 className="text-white text-[24px] min-[380px]:text-[28px] sm:text-5xl md:text-[58px] lg:text-[68px] xl:text-[74px] font-light uppercase tracking-[0.12em] sm:tracking-[0.22em] md:tracking-[0.26em] lg:tracking-[0.3em] leading-[1.08] mb-5 sm:mb-7 font-outfit text-center whitespace-nowrap">
+            <motion.h1
+              initial={{ opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+              className="text-white text-[24px] min-[380px]:text-[28px] sm:text-5xl md:text-[58px] lg:text-[68px] xl:text-[74px] font-light uppercase tracking-[0.12em] sm:tracking-[0.22em] md:tracking-[0.26em] lg:tracking-[0.3em] leading-[1.08] mb-5 sm:mb-7 font-outfit text-center whitespace-nowrap"
+            >
               PROGETTIAMO IL FUTURO
-            </h1>
+            </motion.h1>
 
             {/* Sottotitolo / Paragrafo */}
-            <p className="text-white/95 text-[15px] sm:text-[17px] md:text-[18px] font-normal max-w-[340px] sm:max-w-2xl leading-[1.65] mb-8 sm:mb-9 font-outfit text-center">
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+              className="text-white/95 text-[15px] sm:text-[17px] md:text-[18px] font-normal max-w-[340px] sm:max-w-2xl leading-[1.65] mb-8 sm:mb-9 font-outfit text-center"
+            >
               Affianchiamo le imprese nella costruzione di offerte tecniche capaci di generare nuove opportunità di lavoro. Ogni aggiudicazione è il risultato di un percorso costruito insieme e un nuovo punto di partenza per crescere.
-            </p>
+            </motion.p>
 
             {/* Pulsanti CTA affiancati orizzontalmente */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, delay: 0.34, ease: [0.16, 1, 0.3, 1] }}
+              className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto"
+            >
               <Link 
                 to="/studio" 
-                className="w-full max-w-[260px] sm:w-[215px] h-[46px] border border-white/60 hover:border-white hover:bg-white/10 text-white px-5 rounded-[2px] flex items-center justify-between text-[11px] sm:text-[12px] font-medium tracking-[0.2em] uppercase transition-all shadow-2xs group font-outfit"
+                className="w-full max-w-[260px] sm:w-[215px] h-[46px] border border-white/60 hover:border-white hover:bg-white/10 hover:-translate-y-0.5 text-white px-5 rounded-[2px] flex items-center justify-between text-[11px] sm:text-[12px] font-medium tracking-[0.2em] uppercase transition-all shadow-2xs group font-outfit"
               >
                 <span>LO STUDIO</span>
                 <CaretRight size={15} className="group-hover:translate-x-1 transition-transform opacity-90" />
               </Link>
               <Link 
                 to="/servizi/gare" 
-                className="w-full max-w-[260px] sm:w-[215px] h-[46px] border border-white/60 hover:border-white hover:bg-white/10 text-white px-5 rounded-[2px] flex items-center justify-between text-[11px] sm:text-[12px] font-medium tracking-[0.2em] uppercase transition-all shadow-2xs group font-outfit"
+                className="w-full max-w-[260px] sm:w-[215px] h-[46px] border border-white/60 hover:border-white hover:bg-white/10 hover:-translate-y-0.5 text-white px-5 rounded-[2px] flex items-center justify-between text-[11px] sm:text-[12px] font-medium tracking-[0.2em] uppercase transition-all shadow-2xs group font-outfit"
               >
                 <span>GARE OEV</span>
                 <CaretRight size={15} className="group-hover:translate-x-1 transition-transform opacity-90" />
               </Link>
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
@@ -207,12 +220,12 @@ export default function Home() {
 
           {/* 6 Stats / KPI Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 md:gap-4 my-12">
-            <StatItem icon={Calendar} value="+10" label="ANNI DI ESPERIENZA" />
-            <StatItem icon={PodiumStarIcon} value="63%" label="GARE SUL PODIO" />
-            <StatItem icon={Medal} value="38%" label="GARE AGGIUDICATE" />
-            <StatItem icon={Clock} value="100%" label="RISPETTO DEI TEMPI" />
-            <StatItem icon={Buildings} value="+40" label="IMPRESE CLIENTI" />
-            <StatItem icon={Users} value="+10" label="COLLABORATORI" />
+            <StatItem icon={Calendar} value="+10" label="ANNI DI ESPERIENZA" index={0} />
+            <StatItem icon={PodiumStarIcon} value="63%" label="GARE SUL PODIO" index={1} />
+            <StatItem icon={Medal} value="38%" label="GARE AGGIUDICATE" index={2} />
+            <StatItem icon={Clock} value="100%" label="RISPETTO DEI TEMPI" index={3} />
+            <StatItem icon={Buildings} value="+40" label="IMPRESE CLIENTI" index={4} />
+            <StatItem icon={Users} value="+10" label="COLLABORATORI" index={5} />
           </div>
 
           {/* Interstitial Paragraph */}
@@ -255,15 +268,16 @@ export default function Home() {
               return (
                 <motion.div
                   key={card.title}
-                  initial={{ opacity: 0, y: 26 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.65, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                  className="bg-white border border-[#dfe3ea] p-8 sm:p-10 rounded-[2px] flex flex-col justify-between hover:border-[#F5C400] hover:shadow-xs transition-all"
+                  initial={{ opacity: 0, y: 36, scale: 0.97 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  whileHover={{ y: -6 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.65, delay: idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
+                  className="bg-white border border-[#dfe3ea] p-8 sm:p-10 rounded-[2px] flex flex-col justify-between hover:border-[#F5C400] hover:shadow-md transition-all group"
                 >
                   <div>
-                    <div className="w-[52px] h-[52px] bg-[#1B2A4A] text-white flex items-center justify-center rounded-[2px] mb-7">
-                      <Icon size={26} weight="regular" />
+                    <div className="w-[52px] h-[52px] bg-[#1B2A4A] group-hover:bg-[#F5C400] group-hover:text-[#1B2A4A] text-white flex items-center justify-center rounded-[2px] mb-7 transition-colors duration-300">
+                      <Icon size={26} weight="regular" className="group-hover:scale-110 transition-transform duration-300" />
                     </div>
                     <h3 className="text-[#1B2A4A] text-[18px] sm:text-[19px] font-bold tracking-[0.05em] uppercase mb-3">
                       {card.title}
@@ -384,7 +398,13 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             
             {/* Left Column: Text & CTA */}
-            <motion.div {...fadeUp} className="lg:col-span-6 space-y-6">
+            <motion.div
+              initial={{ opacity: 0, x: -32 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-6 space-y-6"
+            >
               <span className="sec-tag shadow-2xs">
                 IL SIMULATORE
               </span>
@@ -407,10 +427,11 @@ export default function Home() {
 
             {/* Right Column: Simulator Mockup Image */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 20 }}
-              whileInView={{ opacity: 1, scale: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ opacity: 0, x: 32, scale: 0.96 }}
+              whileInView={{ opacity: 1, x: 0, scale: 1 }}
+              whileHover={{ y: -4 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-6"
             >
               <div className="relative group overflow-hidden rounded-[2px] border border-[#dfe3ea] shadow-lg bg-white">
@@ -557,10 +578,11 @@ export default function Home() {
             {visibleNews.map((art, idx) => (
               <motion.div
                 key={art.id}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 34 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.65, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                whileHover={{ y: -5 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.65, delay: idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
               >
                 <NewsCard art={art} idx={idx} />
               </motion.div>
@@ -645,7 +667,7 @@ function PodiumStarIcon({ size = 26, className = "" }: { size?: number; classNam
   );
 }
 
-function StatItem({ icon: Icon, value, label }: { icon: any; value: string; label: string }) {
+function StatItem({ icon: Icon, value, label, index = 0 }: { icon: any; value: string; label: string; index?: number }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
   const [count, setCount] = useState(0);
@@ -682,13 +704,14 @@ function StatItem({ icon: Icon, value, label }: { icon: any; value: string; labe
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className="text-center p-2 flex flex-col items-center"
+      initial={{ opacity: 0, y: 24, scale: 0.94 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      whileHover={{ y: -4 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.6, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
+      className="text-center p-2 flex flex-col items-center group"
     >
-      <div className="text-[#1B2A4A] mb-3 flex items-center justify-center h-7">
+      <div className="text-[#1B2A4A] mb-3 flex items-center justify-center h-7 transition-transform duration-300 group-hover:scale-110">
         <Icon size={26} weight="regular" />
       </div>
       <div className="text-[#1B2A4A] text-3xl sm:text-4xl md:text-[44px] font-bold tracking-tight leading-none mb-2 font-outfit tabular-nums">
@@ -740,12 +763,13 @@ function ProjectCard({ id, title, cat, img, pos, rank, amount }: any) {
 function ServiceBentoCard({ icon: Icon, title, link, desc, index }: { icon: any; title: string; link: string; desc: string; index: number }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 26 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.65, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
+      initial={{ opacity: 0, y: 36, scale: 0.97 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      whileHover={{ y: -6 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.65, delay: index * 0.12, ease: [0.16, 1, 0.3, 1] }}
     >
-      <Link to={link} className="p-8 bg-white border border-[#dfe3ea] rounded-[2px] flex flex-col justify-between group hover:border-[#F5C400] hover:shadow-sm transition-all h-[320px]">
+      <Link to={link} className="p-8 bg-white border border-[#dfe3ea] rounded-[2px] flex flex-col justify-between group hover:border-[#F5C400] hover:shadow-md transition-all h-[320px]">
         <div>
           <div className="w-12 h-12 bg-[#1B2A4A] text-white flex items-center justify-center rounded-[2px] mb-6 shadow-2xs group-hover:bg-[#F5C400] group-hover:text-[#1B2A4A] transition-colors">
             <Icon size={22} weight="regular" />
