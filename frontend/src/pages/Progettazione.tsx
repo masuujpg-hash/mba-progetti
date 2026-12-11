@@ -34,9 +34,9 @@ function AnimatedVennDiagram() {
   const c3 = { x: cx + d * 0.866, y: cy + d * 0.5 };
 
   return (
-    <div ref={ref} className="flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-12">
+    <div ref={ref} className="flex flex-col sm:flex-row items-center justify-center gap-10 sm:gap-16">
       {/* SVG dei 3 Cerchi con Intersezione Aurea Esatta */}
-      <div className="relative w-64 h-64 sm:w-72 sm:h-72 flex-shrink-0 flex items-center justify-center">
+      <div className="relative w-72 h-72 sm:w-96 sm:h-96 md:w-[420px] md:h-[390px] flex-shrink-0 flex items-center justify-center">
         <svg viewBox="0 0 280 260" className="w-full h-full overflow-visible">
           <defs>
             {/* Maschera di ritaglio per l'intersezione aurea dei 3 cerchi */}
@@ -138,21 +138,21 @@ function AnimatedVennDiagram() {
       </div>
 
       {/* Legenda Esatta del Mockup (A destra del diagramma) */}
-      <div className="flex flex-col justify-center space-y-4 text-left">
+      <div className="flex flex-col justify-center space-y-6 text-left">
         {/* Voce 1: ARCHITETTURA */}
         <div
           onMouseEnter={() => setHovered('arch')}
           onMouseLeave={() => setHovered(null)}
-          className={`flex items-start gap-3 cursor-pointer transition-opacity ${
+          className={`flex items-start gap-4 cursor-pointer transition-opacity ${
             hovered && hovered !== 'arch' ? 'opacity-40' : 'opacity-100'
           }`}
         >
-          <span className="w-3.5 h-3.5 rounded-full border-2 border-[#1B2A4A] mt-1 flex-shrink-0" />
+          <span className="w-4 h-4 rounded-full border-2 border-[#1B2A4A] mt-1 flex-shrink-0" />
           <div>
-            <h4 className="text-xs sm:text-[13px] font-bold text-navy uppercase tracking-wider leading-tight">
+            <h4 className="text-[15px] sm:text-[17px] font-bold text-navy uppercase tracking-wider leading-tight">
               ARCHITETTURA
             </h4>
-            <p className="text-[11px] text-navy/70 lowercase font-normal leading-tight mt-0.5">
+            <p className="text-[14px] sm:text-[15px] text-navy/75 lowercase font-normal leading-snug mt-1">
               spazi, funzioni e contesto
             </p>
           </div>
@@ -162,16 +162,16 @@ function AnimatedVennDiagram() {
         <div
           onMouseEnter={() => setHovered('struct')}
           onMouseLeave={() => setHovered(null)}
-          className={`flex items-start gap-3 cursor-pointer transition-opacity ${
+          className={`flex items-start gap-4 cursor-pointer transition-opacity ${
             hovered && hovered !== 'struct' ? 'opacity-40' : 'opacity-100'
           }`}
         >
-          <span className="w-3.5 h-3.5 rounded-full border-2 border-[#3B5985] mt-1 flex-shrink-0" />
+          <span className="w-4 h-4 rounded-full border-2 border-[#3B5985] mt-1 flex-shrink-0" />
           <div>
-            <h4 className="text-xs sm:text-[13px] font-bold text-navy uppercase tracking-wider leading-tight">
+            <h4 className="text-[15px] sm:text-[17px] font-bold text-navy uppercase tracking-wider leading-tight">
               STRUTTURE
             </h4>
-            <p className="text-[11px] text-navy/70 lowercase font-normal leading-tight mt-0.5">
+            <p className="text-[14px] sm:text-[15px] text-navy/75 lowercase font-normal leading-snug mt-1">
               sicurezza e durabilità
             </p>
           </div>
@@ -181,35 +181,35 @@ function AnimatedVennDiagram() {
         <div
           onMouseEnter={() => setHovered('sys')}
           onMouseLeave={() => setHovered(null)}
-          className={`flex items-start gap-3 cursor-pointer transition-opacity ${
+          className={`flex items-start gap-4 cursor-pointer transition-opacity ${
             hovered && hovered !== 'sys' ? 'opacity-40' : 'opacity-100'
           }`}
         >
-          <span className="w-3.5 h-3.5 rounded-full border-2 border-[#7E9DBF] mt-1 flex-shrink-0" />
+          <span className="w-4 h-4 rounded-full border-2 border-[#7E9DBF] mt-1 flex-shrink-0" />
           <div>
-            <h4 className="text-xs sm:text-[13px] font-bold text-navy uppercase tracking-wider leading-tight">
+            <h4 className="text-[15px] sm:text-[17px] font-bold text-navy uppercase tracking-wider leading-tight">
               IMPIANTI
             </h4>
-            <p className="text-[11px] text-navy/70 lowercase font-normal leading-tight mt-0.5">
+            <p className="text-[14px] sm:text-[15px] text-navy/75 lowercase font-normal leading-snug mt-1">
               comfort ed energia
             </p>
           </div>
         </div>
 
-        {/* Voce 4: PROGETTO COORDINATO (Oro) */}
+        {/* Voce 4: PROGETTO INTEGRATO (Oro) */}
         <div
           onMouseEnter={() => setHovered('core')}
           onMouseLeave={() => setHovered(null)}
-          className={`flex items-start gap-3 cursor-pointer transition-opacity ${
+          className={`flex items-start gap-4 cursor-pointer transition-opacity ${
             hovered && hovered !== 'core' ? 'opacity-40' : 'opacity-100'
           }`}
         >
-          <span className="w-3.5 h-3.5 rounded-full bg-[#F5C400] mt-1 flex-shrink-0" />
+          <span className="w-4 h-4 rounded-full bg-[#F5C400] mt-1 flex-shrink-0" />
           <div>
-            <h4 className="text-[13px] sm:text-[14px] font-bold text-[#1B2A4A] uppercase tracking-wider leading-tight border-b-2 border-[#F5C400] inline-block pb-0.5">
+            <h4 className="text-[15px] sm:text-[17px] font-bold text-[#1B2A4A] uppercase tracking-wider leading-tight border-b-2 border-[#F5C400] inline-block pb-0.5">
               PROGETTO INTEGRATO
             </h4>
-            <p className="text-[13px] text-navy/75 lowercase font-normal leading-tight mt-1">
+            <p className="text-[14px] sm:text-[15px] text-navy/75 lowercase font-normal leading-snug mt-1">
               un unico progetto, senza interferenze
             </p>
           </div>
