@@ -401,7 +401,7 @@ export default function Layout() {
                     <a href="tel:+393286285861" className="hover:text-white transition-colors">328 6285861</a>
                   </p>
                   <p>
-                    <a href="mailto:arch.mariobiondi@gmail.com" className="hover:text-white transition-colors">arch.mariobiondi@gmail.com</a>
+                    <a href="mailto:info@mbaprogetti.it" className="hover:text-white transition-colors">info@mbaprogetti.it</a>
                   </p>
                   <p>
                     <a href="mailto:mario.biondi@archiworldpec.it" className="hover:text-white transition-colors">PEC mario.biondi@archiworldpec.it</a>

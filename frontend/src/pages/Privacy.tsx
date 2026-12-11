@@ -46,7 +46,7 @@ export default function Privacy() {
                <div>
                   <h3 className="text-[#1b2a4a] text-lg font-semibold uppercase tracking-tight mb-3 font-outfit">4. I Tuoi Diritti</h3>
                   <p className="max-w-[62ch]">
-                     Hai il diritto di accedere, rettificare o cancellare i tuoi dati personali in nostro possesso. Per qualsiasi richiesta relativa alla privacy, puoi contattarci all'indirizzo email: <a href="mailto:arch.mariobiondi@gmail.com" className="text-[#F5C400] font-medium hover:underline">arch.mariobiondi@gmail.com</a>.
+                     Hai il diritto di accedere, rettificare o cancellare i tuoi dati personali in nostro possesso. Per qualsiasi richiesta relativa alla privacy, puoi contattarci all'indirizzo email: <a href="mailto:info@mbaprogetti.it" className="text-[#F5C400] font-medium hover:underline">info@mbaprogetti.it</a>.
                   </p>
                </div>
                

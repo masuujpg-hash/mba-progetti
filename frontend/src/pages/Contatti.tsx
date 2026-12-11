@@ -59,8 +59,8 @@ export default function Contatti() {
                 E-MAIL
               </span>
               <p className="text-[#1b2a4a] text-[16px] font-normal leading-[1.65] space-y-1">
-                <a href="mailto:arch.mariobiondi@gmail.com" className="hover:text-[#1b2a4a]/70 transition-colors block">
-                  arch.mariobiondi@gmail.com
+                <a href="mailto:info@mbaprogetti.it" className="hover:text-[#1b2a4a]/70 transition-colors block">
+                  info@mbaprogetti.it
                 </a>
                 <a href="mailto:mario.biondi@archiworldpec.it" className="hover:text-[#1b2a4a]/70 transition-colors block">
                   PEC mario.biondi@archiworldpec.it

@@ -49,10 +49,10 @@ export default function GareContactForm({ defaultGaraName = '', className = '' }
             328 6285861
           </a>
           <a 
-            href="mailto:arch.mariobiondi@gmail.com" 
+            href="mailto:info@mbaprogetti.it" 
             className="block text-[#1b2a4a] hover:text-[#F5C400] text-base sm:text-lg font-bold transition-colors font-outfit"
           >
-            arch.mariobiondi@gmail.com
+            info@mbaprogetti.it
           </a>
         </div>
       </div>
