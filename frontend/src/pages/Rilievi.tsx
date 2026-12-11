@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { CaretRight, Crosshair, Scan, Compass, FileText } from '@phosphor-icons/react';
+import PointCloudViewer from '../components/PointCloudViewer';
 
 export default function Rilievi() {
   const fasiWorkflow = [
@@ -313,6 +314,22 @@ export default function Rilievi() {
             </p>
           </div>
         </div>
+      </section>
+
+      {/* ── 4F. ANTEPRIMA INTERATTIVA NUVOLA DI PUNTI 3D ── */}
+      <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto border-t border-[#dfe3ea]">
+        <div className="mb-4">
+          <span className="sec-tag shadow-2xs">
+            ESPLORA IN 3D
+          </span>
+        </div>
+        <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-[38px] font-bold uppercase tracking-[0.04em] leading-[1.15] mb-4">
+          ESEMPIO DI NUVOLA DI PUNTI INTERATTIVA
+        </h2>
+        <p className="text-[#3d4a66] text-[17px] md:text-[18px] font-normal leading-[1.7] w-full mb-8">
+          Ruota e ingrandisci il modello per osservare come i dati tridimensionali restituiscono volumi, quote e geometrie dell'edificio in un ambiente digitale navigabile.
+        </p>
+        <PointCloudViewer />
       </section>
 
       {/* ── 5. METODO: DAL SOPRALLUOGO ALLA RESTITUZIONE ── */}
