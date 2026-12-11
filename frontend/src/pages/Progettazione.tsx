@@ -34,7 +34,7 @@ function AnimatedVennDiagram() {
   const c3 = { x: cx + d * 0.866, y: cy + d * 0.5 };
 
   return (
-    <div ref={ref} className="flex flex-col sm:flex-row items-center justify-center lg:justify-end gap-6 sm:gap-10">
+    <div ref={ref} className="flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-12">
       {/* SVG dei 3 Cerchi con Intersezione Aurea Esatta */}
       <div className="relative w-64 h-64 sm:w-72 sm:h-72 flex-shrink-0 flex items-center justify-center">
         <svg viewBox="0 0 280 260" className="w-full h-full overflow-visible">
@@ -207,7 +207,7 @@ function AnimatedVennDiagram() {
           <span className="w-3.5 h-3.5 rounded-full bg-[#F5C400] mt-1 flex-shrink-0" />
           <div>
             <h4 className="text-[13px] sm:text-[14px] font-bold text-[#1B2A4A] uppercase tracking-wider leading-tight border-b-2 border-[#F5C400] inline-block pb-0.5">
-              PROGETTO COORDINATO
+              PROGETTO INTEGRATO
             </h4>
             <p className="text-[13px] text-navy/75 lowercase font-normal leading-tight mt-1">
               un unico progetto, senza interferenze
@@ -554,8 +554,8 @@ export default function Progettazione() {
           </h2>
         </div>
 
-        {/* 2-Column Grid: Text & Diagram */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-12">
+        {/* 2-Column Grid: Text a sinistra, Foto Asilo Nido Grosseto a destra */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-12">
           {/* Left Description Column */}
           <div className="lg:col-span-6 space-y-5 text-[#3d4a66] text-[17px] md:text-[18px] leading-[1.7] font-normal">
             <p>
@@ -566,10 +566,24 @@ export default function Progettazione() {
             </p>
           </div>
 
-          {/* Right Column: Animated Venn Diagram */}
-          <div className="lg:col-span-6 flex justify-center lg:justify-end">
-            <AnimatedVennDiagram />
+          {/* Right Column: Render Asilo Nido Grosseto */}
+          <div className="lg:col-span-6">
+            <div className="relative rounded-[2px] overflow-hidden border border-[#dfe3ea] shadow-xs group bg-white">
+              <img
+                src="/media/asilo-nido-grosseto.jpg"
+                alt="Asilo Nido, Grosseto"
+                className="w-full h-auto max-h-[380px] object-cover group-hover:scale-[1.02] transition-transform duration-700"
+              />
+            </div>
+            <span className="block text-[#7b869d] text-[12px] font-medium uppercase tracking-[0.18em] mt-3">
+              ASILO NIDO, GROSSETO
+            </span>
           </div>
+        </div>
+
+        {/* Diagramma di Venn centrato su sfondo bianco */}
+        <div className="py-8 sm:py-12 bg-white flex justify-center">
+          <AnimatedVennDiagram />
         </div>
 
         {/* Horizontal Strip con i 6 Punti Chiave identici al Mockup */}
@@ -619,15 +633,6 @@ export default function Progettazione() {
               SOSTENIBILITÀ
             </span>
           </div>
-        </div>
-
-        {/* Immagine Facciata a piena larghezza (Fedele al Mockup: p04_1.webp) */}
-        <div className="relative rounded-[2px] overflow-hidden border border-[#dfe3ea] shadow-sm group bg-[#F7F5F0]">
-          <img
-            src="/media/portfolio/p04_1.webp"
-            alt="Edilizia Pensata per Essere Costruita - Prospetto Esecutivo"
-            className="w-full h-auto max-h-[460px] object-contain sm:object-cover mx-auto group-hover:scale-[1.01] transition-transform duration-700"
-          />
         </div>
       </section>
 
