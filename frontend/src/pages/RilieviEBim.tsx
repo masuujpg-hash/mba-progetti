@@ -79,34 +79,27 @@ export default function RilieviEBim() {
               <Link
                 key={sec.id}
                 to={sec.to}
-                className="group bg-white border border-[#dfe3ea] rounded-[2px] overflow-hidden shadow-xs hover:shadow-md hover:border-[#F5C400] transition-all duration-300 flex flex-col"
+                className="group bg-white border border-[#dfe3ea] rounded-[2px] overflow-hidden shadow-xs hover:shadow-md hover:border-[#F5C400] transition-all duration-300 flex flex-col p-8 sm:p-10 justify-between min-h-[300px]"
               >
-                <div className="aspect-[16/10] w-full overflow-hidden bg-white border-b border-[#dfe3ea]">
-                  <img
-                    src={sec.img}
-                    alt={sec.alt}
-                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                  />
-                </div>
-                <div className="p-6 sm:p-8 flex flex-col flex-1 justify-between">
-                  <div>
-                    <div className="inline-block text-[#1B2A4A] text-[12px] font-bold uppercase tracking-[0.18em] border-b-2 border-[#F5C400] pb-0.5 mb-3">
+                <div>
+                  <div className="flex items-center justify-between gap-4 mb-6">
+                    <div className="w-12 h-12 bg-[#1B2A4A] text-white flex items-center justify-center rounded-[2px] group-hover:bg-[#F5C400] group-hover:text-[#1B2A4A] transition-colors">
+                      <Icon size={24} weight="regular" />
+                    </div>
+                    <span className="inline-block text-[#1B2A4A] text-[12px] font-bold uppercase tracking-[0.18em] border-b-2 border-[#F5C400] pb-0.5">
                       {sec.tag}
-                    </div>
-                    <div className="flex items-center gap-3 mb-3">
-                      <Icon size={24} weight="regular" className="text-[#1B2A4A] shrink-0" />
-                      <h3 className="text-[#1B2A4A] text-xl sm:text-2xl font-bold uppercase tracking-[0.03em]">
-                        {sec.title}
-                      </h3>
-                    </div>
-                    <p className="text-[#3d4a66] text-[16px] sm:text-[17px] font-normal leading-[1.65] mb-6">
-                      {sec.desc}
-                    </p>
+                    </span>
                   </div>
-                  <div className="inline-flex items-center justify-between pt-4 border-t border-[#dfe3ea]/70 text-[#1B2A4A] text-[12px] font-bold uppercase tracking-[0.2em] transition-colors">
-                    <span className="border-b-2 border-[#F5C400] pb-0.5">SCOPRI LA SEZIONE</span>
-                    <CaretRight size={14} weight="bold" className="group-hover:translate-x-1 transition-transform" />
-                  </div>
+                  <h3 className="text-[#1B2A4A] text-xl sm:text-2xl font-bold uppercase tracking-[0.03em] mb-3">
+                    {sec.title}
+                  </h3>
+                  <p className="text-[#3d4a66] text-[16px] sm:text-[17px] font-normal leading-[1.7] mb-8">
+                    {sec.desc}
+                  </p>
+                </div>
+                <div className="inline-flex items-center justify-between pt-5 border-t border-[#dfe3ea] text-[#1B2A4A] text-[12px] font-bold uppercase tracking-[0.2em] transition-colors">
+                  <span className="border-b-2 border-[#F5C400] pb-0.5">SCOPRI LA SEZIONE</span>
+                  <CaretRight size={15} weight="bold" className="group-hover:translate-x-1 transition-transform" />
                 </div>
               </Link>
             );
