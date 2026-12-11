@@ -247,8 +247,8 @@ function AnimatedDonutChart({
       </div>
 
       {/* Titolo sotto il grafico */}
-      <h3 className="font-outfit text-base sm:text-[17px] font-normal text-navy mt-4 mb-3 text-center">
-        {prefixTitle} <span className="text-[#F5C400] font-bold uppercase tracking-wider">{highlightTitle}</span>
+      <h3 className="font-outfit text-[17px] sm:text-[18px] font-normal text-navy mt-4 mb-3 text-center">
+        {prefixTitle} <span className="text-[#1B2A4A] font-bold uppercase tracking-wider border-b-2 border-[#F5C400] pb-0.5">{highlightTitle}</span>
       </h3>
 
       {/* Mini legenda a due colonne */}
@@ -296,6 +296,7 @@ export default function Gare() {
       }
       step += 1;
       if (step >= 8) {
+        setActiveStep(0);
         window.clearInterval(timer);
         return;
       }
@@ -544,7 +545,7 @@ export default function Gare() {
       <section className="relative h-[44vh] min-h-[320px] sm:h-[52vh] w-full flex items-center justify-center overflow-hidden bg-[#1B2A4A] font-outfit">
         <div className="absolute inset-0 z-0">
           <img 
-            src="/media/portfolio/03_carabinieri_viterbo.jpg" 
+            src="/media/hero-gare-oepv.jpg" 
             className="w-full h-full object-cover object-center" 
             alt="MBA Progetti Gare OEV"
           />
@@ -572,24 +573,24 @@ export default function Gare() {
       {/* ── 2. OFFERTE TECNICHE MIGLIORATIVE & GRAFICI ANIMATI ── */}
       <section className="py-14 sm:py-20 px-6 max-w-7xl mx-auto font-outfit">
         <div className="mb-4">
-          <span className="bg-[#F5C400] text-white text-[11px] font-medium tracking-[0.2em] px-3.5 py-1 rounded-[1px] uppercase inline-block shadow-2xs">
+          <span className="sec-tag shadow-2xs">
             IL SETTORE
           </span>
         </div>
-        <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-4xl font-bold tracking-[0.04em] uppercase leading-[1.15] mb-5">
+        <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-[38px] font-bold tracking-[0.04em] uppercase leading-[1.15] mb-5">
           OFFERTE TECNICHE MIGLIORATIVE
         </h2>
 
         {/* Riga superiore: Descrizione a sinistra + 3 Stats animate a destra */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start mb-14">
           <div className="lg:col-span-7 space-y-6">
-            <p className="text-[#3d4a66] text-base md:text-[17px] font-normal leading-[1.65] max-w-[62ch]">
+            <p className="text-[#3d4a66] text-[17px] md:text-[18px] font-normal leading-[1.7]">
               Lo studio MBA affianca le imprese nella redazione di <strong className="font-semibold text-[#1B2A4A]">offerte tecniche migliorative</strong> per gare d’appalto pubbliche aggiudicate secondo il criterio dell’offerta economicamente più vantaggiosa (OEV). Analizziamo disciplinari e progetti posti a base di gara per individuare con precisione i margini di miglioramento tecnico e operativo, sviluppando proposte fondate su metodo, chiarezza e coerenza con i criteri di valutazione, capaci di tradursi in risultati concreti nelle procedure di gara.
             </p>
             <div className="pt-2">
               <Link 
                 to="/portfolio"
-                className="inline-flex items-center justify-between border border-[#1b2a4a]/25 hover:border-[#F5C400] text-[#1b2a4a] hover:text-[#F5C400] px-[26px] py-[15px] rounded-[2px] text-[11px] font-medium uppercase tracking-[0.2em] transition-colors min-w-[240px] group cursor-pointer"
+                className="inline-flex items-center justify-between border border-[#1b2a4a]/25 hover:border-[#F5C400] hover:bg-[#F5C400] text-[#1b2a4a] px-[26px] py-[15px] rounded-[2px] text-[12px] font-semibold uppercase tracking-[0.2em] transition-colors min-w-[240px] group cursor-pointer"
               >
                 <span>VEDI LE GARE SEGUITE</span>
                 <CaretRight size={13} weight="bold" className="group-hover:translate-x-0.5 transition-transform" />
@@ -674,45 +675,45 @@ export default function Gare() {
       </section>
 
       {/* ── 3. OFFERTE CHE SI LEGGONO AL PRIMO SGUARDO ── */}
-      <section className="py-14 sm:py-20 bg-bg-neutral/40 border-t border-[#dfe3ea]">
+      <section className="py-14 sm:py-20 bg-white border-t border-[#dfe3ea]">
         <div className="max-w-7xl mx-auto px-6">
           <div className="mb-4">
-            <span className="bg-[#F5C400] text-white text-[13px] font-medium uppercase tracking-[0.2em] px-2.5 py-1 rounded-[2px] inline-block shadow-xs">
+            <span className="sec-tag shadow-2xs">
               ELABORATI
             </span>
           </div>
-          <h2 className="text-[#1b2a4a] text-2xl sm:text-3xl md:text-[32px] font-bold uppercase tracking-[0.05em] leading-[1.12] mb-6">
+          <h2 className="text-[#1b2a4a] text-2xl sm:text-3xl md:text-[38px] font-bold uppercase tracking-[0.04em] leading-[1.15] mb-6">
             OFFERTE CHE SI LEGGONO AL PRIMO SGUARDO
           </h2>
-          <p className="text-[#3d4a66] text-[16px] font-normal max-w-[62ch] mb-12 leading-[1.7]">
+          <p className="text-[#3d4a66] text-[17px] md:text-[18px] font-normal w-full mb-12 leading-[1.7]">
             La commissione esamina molte offerte in tempi stretti. Tavole, schemi e impaginati sono progettati perché il commissario <strong className="font-bold text-[#1b2a4a]">trovi subito ogni miglioria</strong> e capisca <strong className="font-bold text-[#1b2a4a]">a quale criterio risponde</strong>, senza doverla cercare nel testo.
           </p>
 
-          {/* 3 Colonne: Chiarezza, Leggibilità, Impatto conformi al mockup */}
+          {/* 3 Colonne: Chiarezza, Leggibilità, Impatto */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0 md:divide-x md:divide-[#dfe3ea] mb-12">
-            <div className="space-y-2 md:pr-8">
-              <div className="text-[#F5C400] text-[13px] font-medium uppercase tracking-[0.2em]">
+            <div className="space-y-2.5 md:pr-8">
+              <div className="inline-block text-[#1B2A4A] text-[14px] font-bold uppercase tracking-[0.18em] border-b-2 border-[#F5C400] pb-1">
                 CHIAREZZA
               </div>
-              <p className="text-[#3d4a66] text-[15px] sm:text-[16px] font-normal leading-[1.7]">
+              <p className="text-[#3d4a66] text-[16px] sm:text-[17px] font-normal leading-[1.7]">
                 Ogni elaborato segue l'ordine dei criteri del disciplinare, con la stessa numerazione della relazione tecnica.
               </p>
             </div>
 
-            <div className="space-y-2 md:px-8">
-              <div className="text-[#F5C400] text-[13px] font-medium uppercase tracking-[0.2em]">
+            <div className="space-y-2.5 md:px-8">
+              <div className="inline-block text-[#1B2A4A] text-[14px] font-bold uppercase tracking-[0.18em] border-b-2 border-[#F5C400] pb-1">
                 LEGGIBILITÀ
               </div>
-              <p className="text-[#3d4a66] text-[15px] sm:text-[16px] font-normal leading-[1.7]">
+              <p className="text-[#3d4a66] text-[16px] sm:text-[17px] font-normal leading-[1.7]">
                 Gerarchia grafica, schemi e dati numerici al posto di descrizioni generiche: il contenuto si coglie anche in una lettura rapida.
               </p>
             </div>
 
-            <div className="space-y-2 md:pl-8">
-              <div className="text-[#F5C400] text-[13px] font-medium uppercase tracking-[0.2em]">
+            <div className="space-y-2.5 md:pl-8">
+              <div className="inline-block text-[#1B2A4A] text-[14px] font-bold uppercase tracking-[0.18em] border-b-2 border-[#F5C400] pb-1">
                 IMPATTO
               </div>
-              <p className="text-[#3d4a66] text-[15px] sm:text-[16px] font-normal leading-[1.7]">
+              <p className="text-[#3d4a66] text-[16px] sm:text-[17px] font-normal leading-[1.7]">
                 Render e confronti tra progetto a base di gara e soluzione offerta rendono evidente il valore di ogni proposta.
               </p>
             </div>
@@ -799,21 +800,21 @@ export default function Gare() {
       </section>
 
       {/* ── 4. DALLA SCELTA DELLA GARA ALLA CONSEGNA (8 FASI INTERATTIVE) ── */}
-      <section ref={methodSectionRef} className="py-14 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto font-outfit">
+      <section ref={methodSectionRef} className="py-14 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto font-outfit border-t border-[#dfe3ea]">
         <div className="mb-4">
-          <span className="inline-block bg-[#F5C400] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-3.5 py-1 rounded-[1px] shadow-2xs">
+          <span className="sec-tag shadow-2xs">
             METODO
           </span>
         </div>
-        <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-[0.04em] leading-[1.15] mb-4">
+        <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-[38px] font-bold uppercase tracking-[0.04em] leading-[1.15] mb-4">
           DALLA SCELTA DELLA GARA ALLA CONSEGNA
         </h2>
-        <p className="text-[#3d4a66] text-base md:text-[17px] font-normal max-w-[62ch] mb-10 leading-[1.65]">
+        <p className="text-[#3d4a66] text-[17px] md:text-[18px] font-normal w-full mb-10 leading-[1.7]">
           Un percorso strutturato per affiancare l'impresa in ogni passaggio, dalla valutazione iniziale all'invio dell'offerta.
         </p>
 
-        {/* Timeline a 8 step con icone circolari disposte su 2 righe da 4 conformi al mockup */}
-        <div className="bg-[#f4f6f9] p-4 sm:p-8 md:p-10 rounded-[2px] border border-[#dfe3ea]">
+        {/* Timeline a 8 step con icone circolari disposte su 2 righe da 4 */}
+        <div className="bg-white p-4 sm:p-8 md:p-10 rounded-[2px] border border-[#dfe3ea]">
           <div className="grid grid-cols-4 gap-y-6 sm:gap-y-9 gap-x-2 sm:gap-x-6 lg:gap-x-8 mb-8 sm:mb-10">
             {processSteps.map((step, idx) => {
               const StepIcon = step.icon;
@@ -850,21 +851,21 @@ export default function Gare() {
             })}
           </div>
 
-          {/* Dettaglio Fase Selezionata con Bordo Oro a Sinistra conforme al mockup */}
-          <div className="bg-white p-5 sm:p-8 md:p-10 border-l-4 border-[#F5C400] shadow-xs rounded-[2px]">
+          {/* Dettaglio Fase Selezionata con Bordo Oro a Sinistra */}
+          <div className="bg-white p-5 sm:p-8 md:p-10 border border-[#dfe3ea] border-l-4 border-l-[#F5C400] shadow-xs rounded-[2px]">
             <motion.div
               key={activeStep}
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.28, ease: "easeOut" }}
             >
-              <span className="inline-block text-[#F5C400] text-xs sm:text-[13px] font-semibold uppercase tracking-[0.2em] mb-2">
+              <span className="inline-block bg-[#F5C400] text-[#1B2A4A] text-[12px] font-bold uppercase tracking-[0.18em] px-3 py-1 rounded-[2px] mb-3">
                 {processSteps[activeStep].tag}
               </span>
-              <h3 className="text-[#1B2A4A] text-xl sm:text-2xl md:text-[26px] font-bold uppercase tracking-[0.02em] leading-snug mb-3">
+              <h3 className="text-[#1B2A4A] text-xl sm:text-2xl md:text-[28px] font-bold uppercase tracking-[0.02em] leading-snug mb-3">
                 {processSteps[activeStep].heading}
               </h3>
-              <p className="text-[#3d4a66] text-[15px] sm:text-[17px] font-normal leading-[1.65] max-w-[64ch]">
+              <p className="text-[#3d4a66] text-[16px] sm:text-[18px] font-normal leading-[1.7] w-full">
                 {processSteps[activeStep].desc}
               </p>
             </motion.div>
@@ -872,20 +873,20 @@ export default function Gare() {
         </div>
       </section>
 
-      {/* ── 5. TIPOLOGIE DI OPERE (ESATTAMENTE COME IL MOCKUP) ── */}
+      {/* ── 5. TIPOLOGIE DI OPERE ── */}
       <section className="py-16 sm:py-24 bg-white border-t border-[#dfe3ea]">
         <div className="max-w-7xl mx-auto px-6">
           <div className="mb-4">
-            <span className="bg-[#F5C400] text-white text-[13px] font-medium uppercase tracking-[0.2em] px-2.5 py-1 rounded-[2px] inline-block shadow-xs">
+            <span className="sec-tag shadow-2xs">
               AMBITI
             </span>
           </div>
           
-          <h2 className="text-[#1b2a4a] text-2xl sm:text-3xl md:text-[32px] font-bold uppercase tracking-[0.05em] leading-[1.12] mb-6">
+          <h2 className="text-[#1b2a4a] text-2xl sm:text-3xl md:text-[38px] font-bold uppercase tracking-[0.04em] leading-[1.15] mb-6">
             TIPOLOGIE DI OPERE
           </h2>
           
-          <p className="text-[#3d4a66] text-[16px] font-normal max-w-[62ch] mb-12 leading-[1.7]">
+          <p className="text-[#3d4a66] text-[17px] md:text-[18px] font-normal w-full mb-12 leading-[1.7]">
             L'esperienza maturata consente allo studio di operare con competenza in ambiti diversi, dall'<strong className="font-bold text-[#1b2a4a]">edilizia scolastica</strong> al <strong className="font-bold text-[#1b2a4a]">restauro</strong>, dalle <strong className="font-bold text-[#1b2a4a]">infrastrutture</strong> all'<strong className="font-bold text-[#1b2a4a]">edilizia residenziale</strong> e alle <strong className="font-bold text-[#1b2a4a]">strutture sportive</strong>, adottando in ogni caso un approccio tecnico fondato sull'analisi dei criteri di valutazione, del progetto a base di gara e delle esigenze operative dell'impresa.
           </p>
 

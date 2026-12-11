@@ -102,14 +102,14 @@ export default function Studio() {
               className="lg:col-span-6 space-y-5"
             >
               <div>
-                <span className="inline-block bg-[#F5C400] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-3.5 py-1 rounded-[1px] shadow-2xs font-outfit">
+                <span className="sec-tag shadow-2xs font-outfit">
                   CHI SIAMO
                 </span>
               </div>
-              <h2 className="text-[#1b2a4a] text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-[0.04em] leading-[1.15] font-outfit">
+              <h2 className="text-[#1b2a4a] text-2xl sm:text-3xl md:text-[38px] font-bold uppercase tracking-[0.04em] leading-[1.15] font-outfit">
                 STORIA E METODO
               </h2>
-              <div className="text-[#3d4a66] text-base md:text-[17px] font-normal leading-[1.65] max-w-[62ch] font-outfit">
+              <div className="text-[#3d4a66] text-[17px] md:text-[18px] font-normal leading-[1.7] font-outfit">
                 <p>
                   Lo studio dell'architetto Mario Biondi si occupa di progettazione e consulenza tecnica ed <strong className="font-bold text-[#1b2a4a]">è specializzato nelle gare d'appalto di lavori pubblici</strong>, in particolare nella redazione di <strong className="font-bold text-[#1b2a4a]">offerte migliorative</strong> secondo il criterio dell'offerta economicamente più vantaggiosa (OEV). Opera con una <strong className="font-bold text-[#1b2a4a]">rete stabile di professionisti e società specializzate</strong> che copre ogni aspetto dell'offerta tecnica: architettura, strutture, impianti ed energetica, grafica e modellazione BIM. Ogni offerta <strong className="font-bold text-[#1b2a4a]">è costruita insieme all'impresa</strong>, dall'analisi del disciplinare alla consegna della documentazione di gara.
                 </p>
@@ -163,13 +163,13 @@ export default function Studio() {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="text-left mb-10"
           >
-            <span className="inline-block bg-[#F5C400] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-3.5 py-1 rounded-[1px] mb-4 shadow-2xs font-outfit">
+            <span className="sec-tag mb-4 shadow-2xs font-outfit">
               LA RETE
             </span>
-            <h2 className="text-[#1b2a4a] text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-[0.04em] leading-[1.15] mb-5 font-outfit">
+            <h2 className="text-[#1b2a4a] text-2xl sm:text-3xl md:text-[38px] font-bold uppercase tracking-[0.04em] leading-[1.15] mb-5 font-outfit">
               UN APPROCCIO MULTIDISCIPLINARE, UN UNICO OBIETTIVO
             </h2>
-            <div className="space-y-4 text-[#3d4a66] text-base md:text-[17px] font-normal max-w-[62ch] leading-[1.65] mb-10 font-outfit">
+            <div className="space-y-4 text-[#3d4a66] text-[17px] md:text-[18px] font-normal w-full leading-[1.7] mb-10 font-outfit">
               <p>
                 Ogni gara richiede competenze diverse. Lo studio costruisce attorno alla singola procedura <strong className="font-bold text-[#1b2a4a]">un gruppo di lavoro</strong> con architetti, ingegneri strutturisti e impiantisti, restauratori, specialisti BIM e grafici, coinvolti secondo le richieste del disciplinare. Il gruppo lavora sotto il <strong className="font-bold text-[#1b2a4a]">coordinamento dello studio</strong>, dall'analisi degli atti alla consegna dell'offerta.
               </p>
@@ -196,13 +196,13 @@ export default function Studio() {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="text-left mb-12"
           >
-            <span className="inline-block bg-[#F5C400] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-3.5 py-1 rounded-[1px] mb-4 shadow-2xs font-outfit">
+            <span className="sec-tag mb-4 shadow-2xs font-outfit">
               IL NOSTRO DNA
             </span>
-            <h2 className="text-[#1b2a4a] text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-[0.04em] leading-[1.15] mb-4 font-outfit">
+            <h2 className="text-[#1b2a4a] text-2xl sm:text-3xl md:text-[38px] font-bold uppercase tracking-[0.04em] leading-[1.15] mb-4 font-outfit">
               I NOSTRI VALORI
             </h2>
-            <p className="text-[#3d4a66] text-base md:text-[17px] font-normal max-w-[62ch] leading-[1.65] font-outfit">
+            <p className="text-[#3d4a66] text-[17px] md:text-[18px] font-normal w-full leading-[1.7] font-outfit">
               Il nostro lavoro si fonda su principi che non cambiano al variare della procedura o del committente: <strong className="font-bold text-[#1b2a4a]">metodo rigoroso</strong>, <strong className="font-bold text-[#1b2a4a]">ricerca costante</strong>, <strong className="font-bold text-[#1b2a4a]">responsabilità</strong> nei confronti del cliente e del processo costruttivo. Sono i valori che guidano ogni scelta, dalla prima analisi del disciplinare alla consegna dell'offerta.
             </p>
           </motion.div>
@@ -250,7 +250,7 @@ export default function Studio() {
       </section>
 
       {/* ── 5. MARIO BIONDI (FONDATORE) ── */}
-      <section className="py-16 md:py-24 bg-bg-neutral/40 border-t border-[#dfe3ea]">
+      <section className="py-16 md:py-24 bg-white border-t border-[#dfe3ea]">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             
@@ -277,18 +277,18 @@ export default function Studio() {
               className="lg:col-span-7 space-y-6"
             >
               <div>
-                <span className="inline-block bg-[#F5C400] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-3.5 py-1 rounded-[1px] mb-4 shadow-2xs font-outfit">
+                <span className="sec-tag mb-4 shadow-2xs font-outfit">
                   FONDATORE E TITOLARE
                 </span>
-                <h2 className="text-[#1b2a4a] text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-[0.04em] leading-[1.15] font-outfit">
+                <h2 className="text-[#1b2a4a] text-2xl sm:text-3xl md:text-[38px] font-bold uppercase tracking-[0.04em] leading-[1.15] font-outfit">
                   MARIO BIONDI
                 </h2>
-                <span className="text-[#F5C400] text-[11px] font-medium uppercase tracking-[0.2em] block mt-1 font-outfit">
+                <span className="text-[#7b869d] text-[13px] font-semibold uppercase tracking-[0.18em] block mt-1.5 font-outfit">
                   ARCHITETTO, TITOLARE
                 </span>
               </div>
 
-              <div className="space-y-4 text-[#3d4a66] text-base md:text-[17px] font-normal leading-[1.65] max-w-[62ch] font-outfit">
+              <div className="space-y-4 text-[#3d4a66] text-[17px] md:text-[18px] font-normal leading-[1.7] font-outfit">
                 <p>
                   Titolare dello studio, coordina l'attività professionale integrando progettazione architettonica e consulenza tecnica per appalti pubblici. È specializzato nella redazione di <strong className="font-bold text-[#1b2a4a]">offerte tecniche migliorative per gare OEV</strong> e nella definizione della strategia progettuale complessiva.
                 </p>
@@ -315,10 +315,10 @@ export default function Studio() {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="text-left mb-10"
           >
-            <span className="inline-block bg-[#F5C400] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-3.5 py-1 rounded-[1px] mb-4 shadow-2xs font-outfit">
+            <span className="sec-tag mb-4 shadow-2xs font-outfit">
               COMPETENZE MULTIDISCIPLINARI
             </span>
-            <h2 className="text-[#1b2a4a] text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-[0.04em] leading-[1.15] font-outfit">
+            <h2 className="text-[#1b2a4a] text-2xl sm:text-3xl md:text-[38px] font-bold uppercase tracking-[0.04em] leading-[1.15] font-outfit">
               UNA RETE DI PROFESSIONALITÀ
             </h2>
           </motion.div>
@@ -337,10 +337,10 @@ export default function Studio() {
                   {member.badge}
                 </div>
                 <div>
-                  <h3 className="text-[#1b2a4a] text-[17px] font-bold uppercase tracking-[0.05em] font-outfit group-hover:text-[#F5C400] transition-colors">{member.name}</h3>
-                  <span className="text-[#F5C400] text-[11px] font-medium uppercase tracking-[0.2em] block mt-0.5 font-outfit">{member.role}</span>
+                  <h3 className="text-[#1b2a4a] text-[18px] sm:text-[19px] font-bold uppercase tracking-[0.05em] font-outfit">{member.name}</h3>
+                  <span className="text-[#7b869d] text-[12px] font-semibold uppercase tracking-[0.18em] block mt-1 font-outfit">{member.role}</span>
                 </div>
-                <p className="text-[#3d4a66] text-sm sm:text-[15px] font-normal leading-relaxed font-outfit">{member.bio}</p>
+                <p className="text-[#3d4a66] text-[15px] sm:text-[16px] font-normal leading-[1.65] font-outfit">{member.bio}</p>
               </motion.div>
             ))}
           </div>
@@ -361,11 +361,11 @@ function ValueCard({ icon: Icon, title, text, index }: { icon: any; title: strin
       transition={{ duration: 0.6, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
       className="bg-white p-8 sm:p-10 border border-[#1b2a4a]/15 rounded-[1px] space-y-4 hover:border-[#F5C400] hover:shadow-xs transition-all group"
     >
-      <div className="text-[#F5C400] transition-transform duration-300 group-hover:scale-110">
+      <div className="text-[#1b2a4a] transition-transform duration-300 group-hover:scale-110">
         <Icon size={36} weight="light" />
       </div>
-      <h3 className="text-[#1b2a4a] text-[17px] font-bold tracking-[0.05em] uppercase font-outfit group-hover:text-[#F5C400] transition-colors">{title}</h3>
-      <p className="text-[#3d4a66] text-sm sm:text-[15px] font-normal leading-relaxed font-outfit">{text}</p>
+      <h3 className="text-[#1b2a4a] text-[18px] sm:text-[19px] font-bold tracking-[0.05em] uppercase font-outfit">{title}</h3>
+      <p className="text-[#3d4a66] text-[15px] sm:text-[16px] font-normal leading-[1.65] font-outfit">{text}</p>
     </motion.div>
   );
 }

@@ -347,73 +347,72 @@ h1, h2, h3, h4, .font-display {
     font-variant-numeric: tabular-nums;
   }
 
-  /* MBA Typography hierarchy */
+  /* MBA Typography hierarchy — Unified across all pages */
   .hero-h1 {
-    font-size: clamp(32px, 4.3vw, 58px);
+    font-size: clamp(36px, 4.5vw, 56px);
     font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: 0.045em;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
   }
 
   .sec-h2 {
-    font-size: clamp(24px, 2.6vw, 32px);
+    font-size: clamp(26px, 3vw, 38px);
     font-weight: 700;
-    line-height: 1.12;
-    letter-spacing: 0.05em;
+    line-height: 1.15;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--ink);
   }
 
   .inner-h1 {
-    font-size: clamp(34px, 4.5vw, 60px);
-    font-weight: 500;
+    font-size: clamp(36px, 4.5vw, 56px);
+    font-weight: 700;
     line-height: 1.05;
-    letter-spacing: -0.03em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--ink);
   }
 
   .block-title {
-    font-size: 17px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--ink);
   }
 
   .carousel-title {
-    font-size: 18px;
-    font-weight: 500;
+    font-size: 19px;
+    font-weight: 600;
     line-height: 1.35;
     text-transform: none;
     color: var(--ink);
   }
 
   .body-std {
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 400;
     line-height: 1.7;
     color: var(--txt);
-    max-width: 62ch;
   }
 
   .sec-tag {
     font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.2em;
+    font-weight: 700;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     background-color: var(--acc);
-    color: #ffffff;
-    padding: 4px 10px;
+    color: var(--ink);
+    padding: 6px 14px;
     border-radius: 2px;
     display: inline-block;
   }
 
   .label-mute {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.2em;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--mute);
     display: block;

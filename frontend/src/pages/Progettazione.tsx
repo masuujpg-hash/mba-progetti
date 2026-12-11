@@ -206,10 +206,10 @@ function AnimatedVennDiagram() {
         >
           <span className="w-3.5 h-3.5 rounded-full bg-[#F5C400] mt-1 flex-shrink-0" />
           <div>
-            <h4 className="text-xs sm:text-[13px] font-bold text-[#F5C400] uppercase tracking-wider leading-tight">
+            <h4 className="text-[13px] sm:text-[14px] font-bold text-[#1B2A4A] uppercase tracking-wider leading-tight border-b-2 border-[#F5C400] inline-block pb-0.5">
               PROGETTO COORDINATO
             </h4>
-            <p className="text-[11px] text-navy/70 lowercase font-normal leading-tight mt-0.5">
+            <p className="text-[13px] text-navy/75 lowercase font-normal leading-tight mt-1">
               un unico progetto, senza interferenze
             </p>
           </div>
@@ -219,114 +219,113 @@ function AnimatedVennDiagram() {
   );
 }
 
-// ─── GRAFICO ANIMATO 2: PROCESSO A STEP DALLA GARA AL CANTIERE (IDENTICO AL MOCKUP) ───
-function AnimatedProcessStepper() {
+// ─── GRAFICO ANIMATO 2: TIMELINE APPALTO INTEGRATO (PFTE → OFFERTA → ESECUTIVO → CANTIERE) ───
+function AppaltoIntegratoTimeline() {
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: true, margin: '-50px' });
-  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
   const steps = [
     {
-      title: 'GARA',
-      desc: 'Offerta tecnica migliorativa',
-      icon: Article
-    },
-    {
+      eyebrow: 'STAZIONE APPALTANTE',
       title: 'PFTE',
-      desc: 'Progetto di fattibilità tecnico economica',
-      icon: HouseLine
+      desc: 'Progetto posto a base di gara',
+      icon: HouseLine,
+      active: false,
     },
     {
+      eyebrow: 'STUDIO MBA',
+      title: 'OFFERTA',
+      desc: 'Offerta tecnica migliorativa',
+      icon: Article,
+      active: true,
+    },
+    {
+      eyebrow: 'STUDIO MBA',
       title: 'ESECUTIVO',
-      desc: 'Progetto esecutivo',
-      icon: Desktop
+      desc: 'Progetto esecutivo con le migliorie',
+      icon: Desktop,
+      active: true,
     },
     {
+      eyebrow: 'IMPRESA',
       title: 'CANTIERE',
-      desc: 'Realizzazione dell’opera',
-      icon: Bank
-    }
+      desc: 'Esecuzione dei lavori',
+      icon: Bank,
+      active: false,
+    },
   ];
 
   return (
-    <div
-      ref={containerRef}
-      className="bg-[#F8F9FA] rounded-md p-6 sm:p-10 md:p-12 border border-navy/5 shadow-2xs"
-    >
-      {/* Stepper Row with Connecting Gold Line */}
-      <div className="relative mb-6">
-        {/* Continuous Connecting Gold Line passing through circle centers */}
-        <div className="absolute top-7 sm:top-8 left-[12.5%] right-[12.5%] h-[2px] bg-[#F5C400] z-0">
-          {/* Animated Light Pulse traveling across the line */}
-          <motion.div
-            className="absolute -top-[3px] w-4 h-2 rounded-full bg-white shadow-[0_0_8px_#F5C400]"
-            animate={{
-              left: ['0%', '100%', '0%']
-            }}
-            transition={{
-              duration: 7,
-              repeat: Infinity,
-              ease: 'easeInOut'
-            }}
-          />
-        </div>
+    <div ref={containerRef} className="bg-white py-6 sm:py-8">
+      <div className="relative">
+        {/* Linea continua di base su desktop */}
+        <div className="hidden md:block absolute left-0 right-0 top-[54px] h-[1.5px] bg-[#dfe3ea] z-0" />
+        {/* Tratto giallo attivo tra OFFERTA, ESECUTIVO e CANTIERE su desktop */}
+        <motion.div
+          initial={{ scaleX: 0 }}
+          animate={isInView ? { scaleX: 1 } : {}}
+          transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          style={{ transformOrigin: 'left center' }}
+          className="hidden md:block absolute left-[25%] right-[25%] top-[53.5px] h-[2.5px] bg-[#F5C400] z-[1]"
+        />
 
-        {/* 4 Nodes Grid */}
-        <div className="relative z-10 grid grid-cols-4 gap-2 sm:gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-6 relative z-10">
           {steps.map((step, idx) => {
             const Icon = step.icon;
-            const isHovered = hoveredIdx === idx;
-
             return (
-              <div
+              <motion.div
                 key={step.title}
-                onMouseEnter={() => setHoveredIdx(idx)}
-                onMouseLeave={() => setHoveredIdx(null)}
-                className="flex flex-col items-center text-center cursor-pointer group"
+                initial={{ opacity: 0, y: 16 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.55, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                className="flex flex-col items-start"
               >
-                {/* Navy Circle with White Icon */}
-                <motion.div
-                  initial={{ scale: 0, opacity: 0 }}
-                  animate={isInView ? { scale: 1, opacity: 1 } : {}}
-                  transition={{ duration: 0.5, delay: idx * 0.15, ease: 'backOut' }}
-                  whileHover={{ scale: 1.1 }}
-                  className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#1B2A4A] text-white flex items-center justify-center transition-all duration-300 shadow-sm ${
-                    isHovered ? 'ring-4 ring-gold/40 shadow-md' : ''
+                {/* Icona sopra la linea */}
+                <div className={`mb-5 ${step.active ? 'text-[#1B2A4A]' : 'text-[#9aa5b8]'}`}>
+                  <Icon size={28} weight="regular" />
+                </div>
+
+                {/* Nodo sulla linea */}
+                <div className="relative flex items-center w-full mb-5">
+                  <span
+                    className={`w-3.5 h-3.5 rounded-full shrink-0 relative z-10 ${
+                      step.active
+                        ? 'bg-[#F5C400] ring-4 ring-[#F5C400]/20'
+                        : 'bg-white border-2 border-[#cbd5e1]'
+                    }`}
+                  />
+                  <span
+                    className={`md:hidden flex-1 h-[2px] ml-2 ${
+                      step.active ? 'bg-[#F5C400]' : 'bg-[#dfe3ea]'
+                    }`}
+                  />
+                </div>
+
+                {/* Testi */}
+                <span
+                  className={`text-[12px] font-bold uppercase tracking-[0.18em] mb-1.5 ${
+                    step.active
+                      ? 'text-[#1B2A4A] border-b-2 border-[#F5C400] pb-0.5'
+                      : 'text-[#9aa5b8]'
                   }`}
                 >
-                  <Icon size={26} weight="regular" className="text-white" />
-                </motion.div>
-
-                {/* Node Title */}
-                <h4 className="text-xs sm:text-[13px] font-bold text-navy uppercase tracking-wider mt-3 sm:mt-4 transition-colors group-hover:text-gold">
+                  {step.eyebrow}
+                </span>
+                <h4
+                  className={`text-[18px] font-bold uppercase tracking-[0.04em] mb-1.5 ${
+                    step.active ? 'text-[#1B2A4A]' : 'text-[#7b869d]'
+                  }`}
+                >
                   {step.title}
                 </h4>
-
-                {/* Node Subtitle */}
-                <p className="text-[11px] sm:text-xs text-navy/70 mt-1 leading-snug font-normal max-w-[170px] mx-auto">
+                <p className="text-[15px] text-[#3d4a66] font-normal leading-[1.6]">
                   {step.desc}
                 </p>
-              </div>
+              </motion.div>
             );
           })}
         </div>
       </div>
-
-      {/* Bracket spanning PFTE & ESECUTIVO (Cols 2 and 3) */}
-      <div className="grid grid-cols-4 mt-6">
-        <div className="col-start-2 col-span-2 flex flex-col items-center">
-          {/* Gold Bracket Line with upward ticks */}
-          <div className="w-[82%] sm:w-[75%] h-2.5 border-b border-l border-r border-[#F5C400]" />
-          <span className="text-[10px] sm:text-[11.5px] font-bold text-[#F5C400] uppercase tracking-[0.16em] mt-2.5 text-center px-2 font-outfit">
-            APPALTO INTEGRATO: PROGETTAZIONE DAL PFTE ALL'ESECUTIVO
-          </span>
-        </div>
-      </div>
-
-      {/* Bottom Subtitle */}
-      <p className="text-center text-xs sm:text-[13px] font-bold text-navy uppercase tracking-[0.2em] mt-8 pt-2 font-outfit">
-        UN SOLO GRUPPO DI LAVORO DALLA GARA AL CANTIERE
-      </p>
     </div>
   );
 }
@@ -547,18 +546,18 @@ export default function Progettazione() {
       <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto">
         {/* Header Sezione */}
         <div className="mb-6">
-          <span className="bg-[#F5C400] text-white text-[13px] font-medium uppercase tracking-[0.2em] px-2.5 py-1 rounded-[2px] inline-block mb-3 shadow-xs">
+          <span className="sec-tag mb-4 shadow-2xs">
             EDILIZIA E ARCHITETTURA
           </span>
-          <h2 className="text-[#1b2a4a] text-2xl sm:text-3xl md:text-[32px] font-bold uppercase tracking-[0.05em] leading-[1.12]">
+          <h2 className="text-[#1b2a4a] text-2xl sm:text-3xl md:text-[38px] font-bold uppercase tracking-[0.04em] leading-[1.15]">
             EDIFICI PENSATI PER ESSERE COSTRUITI
           </h2>
         </div>
 
         {/* 2-Column Grid: Text & Diagram */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-12">
-          {/* Left Description Column (Testo esatto dal mockup) */}
-          <div className="lg:col-span-6 space-y-5 text-[#3d4a66] text-[16px] leading-[1.7] font-normal max-w-[62ch]">
+          {/* Left Description Column */}
+          <div className="lg:col-span-6 space-y-5 text-[#3d4a66] text-[17px] md:text-[18px] leading-[1.7] font-normal">
             <p>
               Affianchiamo <strong className="text-[#1b2a4a] font-bold">committenti pubblici e privati</strong> nella progettazione di edifici, spazi e interventi di recupero. Le esigenze d’uso, le risorse disponibili e le caratteristiche del luogo guidano scelte architettoniche e costruttive orientate alla <strong className="text-[#1b2a4a] font-bold">sostenibilità ambientale</strong>, all’<strong className="text-[#1b2a4a] font-bold">efficienza energetica</strong> e alla qualità degli spazi.
             </p>
@@ -636,15 +635,15 @@ export default function Progettazione() {
       <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto border-t border-[#dfe3ea]">
         {/* Header Sezione */}
         <div className="mb-8">
-          <span className="bg-[#F5C400] text-white text-[13px] font-medium uppercase tracking-[0.2em] px-2.5 py-1 rounded-[2px] inline-block mb-3 shadow-xs">
+          <span className="sec-tag mb-4 shadow-2xs">
             INFRASTRUTTURE E SPAZI PUBBLICI
           </span>
-          <h2 className="text-[#1b2a4a] text-2xl sm:text-3xl md:text-[32px] font-bold uppercase tracking-[0.05em] leading-[1.12]">
+          <h2 className="text-[#1b2a4a] text-2xl sm:text-3xl md:text-[38px] font-bold uppercase tracking-[0.04em] leading-[1.15]">
             OPERE PUBBLICHE CHE DURANO NEL TEMPO
           </h2>
         </div>
 
-        {/* 2-Column Grid: Image a Sinistra (p10_1.webp Parco), Testo a Destra */}
+        {/* 2-Column Grid: Image a Sinistra, Testo a Destra */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-12">
           {/* Left Column: Park Showcase Image */}
           <div className="lg:col-span-6">
@@ -657,8 +656,8 @@ export default function Progettazione() {
             </div>
           </div>
 
-          {/* Right Column: Text esatto da mockup */}
-          <div className="lg:col-span-6 space-y-5 text-[#3d4a66] text-[16px] font-normal leading-[1.7] max-w-[62ch]">
+          {/* Right Column: Text */}
+          <div className="lg:col-span-6 space-y-5 text-[#3d4a66] text-[17px] md:text-[18px] font-normal leading-[1.7]">
             <p>
               Progettiamo strade, aree urbane, percorsi pedonali, parcheggi e illuminazione pubblica considerando <strong className="text-[#1b2a4a] font-bold">come le persone attraversano e vivono questi spazi</strong>. Continuità dei percorsi, accessibilità, sicurezza e qualità della luce guidano il disegno insieme alle esigenze di mobilità e gestione dell’area.
             </p>
@@ -736,33 +735,83 @@ export default function Progettazione() {
         </div>
       </section>
 
-      {/* ── 4. SEZIONE 3: DALLA GARA AL PROGETTO ESECUTIVO ── */}
+      {/* ── 4A. SEZIONE 3: APPALTO INTEGRATO ── */}
       <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto border-t border-[#dfe3ea]">
-        {/* Header Sezione */}
         <div className="mb-10">
-          <span className="bg-[#F5C400] text-white text-[13px] font-medium uppercase tracking-[0.2em] px-2.5 py-1 rounded-[2px] inline-block mb-3 shadow-xs">
-            POST AGGIUDICAZIONE
+          <span className="sec-tag mb-4 shadow-2xs">
+            APPALTO INTEGRATO
           </span>
-          <h2 className="text-[#1b2a4a] text-2xl sm:text-3xl md:text-[32px] font-bold uppercase tracking-[0.05em] leading-[1.12] mb-6">
-            DALLA GARA AL PROGETTO ESECUTIVO
+          <h2 className="text-[#1b2a4a] text-2xl sm:text-3xl md:text-[38px] font-bold uppercase tracking-[0.04em] leading-[1.15] mb-6">
+            LO STUDIO COME PARTNER PER LA PROGETTAZIONE
           </h2>
-          <p className="text-[#3d4a66] text-[16px] font-normal leading-[1.7] max-w-[62ch]">
-            Dopo l’aggiudicazione le migliorie offerte in gara devono diventare progetto. Lo studio sviluppa l’esecutivo in coerenza con l’offerta tecnica e con i requisiti di sostenibilità del capitolato: <strong className="text-[#1b2a4a] font-bold">chi ha scritto le migliorie è anche chi le traduce in elaborati</strong>, senza perdite di informazione tra gara e cantiere.
+          <div className="space-y-4 text-[#3d4a66] text-[17px] md:text-[18px] font-normal leading-[1.7] w-full">
+            <p>
+              Negli appalti integrati lo studio affianca l'impresa come <strong className="text-[#1b2a4a] font-bold">progettista indicato o in raggruppamento</strong>, dalla gara al progetto esecutivo.
+            </p>
+            <p>
+              Impostiamo l'offerta tecnica e dopo l'aggiudicazione sviluppiamo l'esecutivo che ne recepisce le migliorie: <strong className="text-[#1b2a4a] font-bold">chi ha scritto l'offerta è anche chi la traduce in progetto</strong>, senza passaggi di consegne tra gara e cantiere.
+            </p>
+          </div>
+        </div>
+
+        <AppaltoIntegratoTimeline />
+      </section>
+
+      {/* ── 4B. SEZIONE 4: DOPO LA GARA ── */}
+      <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto border-t border-[#dfe3ea]">
+        <div className="mb-10">
+          <span className="sec-tag mb-4 shadow-2xs">
+            DOPO LA GARA
+          </span>
+          <h2 className="text-[#1b2a4a] text-2xl sm:text-3xl md:text-[38px] font-bold uppercase tracking-[0.04em] leading-[1.15] mb-5">
+            GIUSTIFICATIVI ED ESECUTIVO DELLE MIGLIORIE
+          </h2>
+          <p className="text-[#3d4a66] text-[17px] md:text-[18px] font-normal leading-[1.7] w-full">
+            Il lavoro sull'offerta non si chiude con la consegna della busta. Lo studio affianca l'impresa nelle fasi successive con la <strong className="text-[#1b2a4a] font-bold">conoscenza diretta di ciò che è stato offerto</strong>.
           </p>
         </div>
 
-        {/* Stepper Interattivo Animato */}
-        <AnimatedProcessStepper />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-0 md:divide-x md:divide-[#dfe3ea] border-t border-[#dfe3ea] pt-10">
+          <div className="md:pr-10 space-y-3">
+            <div className="text-[#1B2A4A] mb-4">
+              <Article size={28} weight="regular" />
+            </div>
+            <span className="inline-block text-[#1B2A4A] text-[12px] font-bold uppercase tracking-[0.18em] border-b-2 border-[#F5C400] pb-0.5">
+              PRIMA DELL'AGGIUDICAZIONE
+            </span>
+            <h3 className="text-[#1B2A4A] text-[20px] sm:text-[22px] font-bold uppercase tracking-[0.04em] leading-snug pt-1">
+              GIUSTIFICATIVI DELL'OFFERTA
+            </h3>
+            <p className="text-[#3d4a66] text-[16px] sm:text-[17px] font-normal leading-[1.7]">
+              Se la stazione appaltante avvia la <strong className="text-[#1B2A4A] font-bold">verifica di anomalia</strong> (art. 110 del D.Lgs. 36/2023) redigiamo le giustificazioni: analisi dei prezzi, costo delle migliorie, spese generali e utile, in coerenza con l'offerta tecnica ed economica presentata.
+            </p>
+          </div>
+
+          <div className="md:pl-10 space-y-3">
+            <div className="text-[#1B2A4A] mb-4">
+              <Desktop size={28} weight="regular" />
+            </div>
+            <span className="inline-block text-[#1B2A4A] text-[12px] font-bold uppercase tracking-[0.18em] border-b-2 border-[#F5C400] pb-0.5">
+              DOPO L'AGGIUDICAZIONE
+            </span>
+            <h3 className="text-[#1B2A4A] text-[20px] sm:text-[22px] font-bold uppercase tracking-[0.04em] leading-snug pt-1">
+              ESECUTIVO DELLE MIGLIORIE
+            </h3>
+            <p className="text-[#3d4a66] text-[16px] sm:text-[17px] font-normal leading-[1.7]">
+              Le migliorie offerte diventano <strong className="text-[#1B2A4A] font-bold">elaborati esecutivi</strong>, redatti da chi le ha scritte, nel rispetto del capitolato e senza perdite di informazione tra gara e cantiere.
+            </p>
+          </div>
+        </div>
       </section>
 
-      {/* ── 5. SEZIONE 4: SPAZI INTERNI PROGETTATI INTORNO A CHI LI VIVE ── */}
+      {/* ── 5. SEZIONE 5: SPAZI INTERNI PROGETTATI INTORNO A CHI LI VIVE ── */}
       <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto border-t border-[#dfe3ea]">
         {/* Header Sezione */}
         <div className="mb-8">
-          <span className="bg-[#F5C400] text-white text-[13px] font-medium uppercase tracking-[0.2em] px-2.5 py-1 rounded-[2px] inline-block mb-3 shadow-xs">
+          <span className="sec-tag mb-4 shadow-2xs">
             INTERIOR DESIGN
           </span>
-          <h2 className="text-[#1b2a4a] text-2xl sm:text-3xl md:text-[32px] font-bold uppercase tracking-[0.05em] leading-[1.12]">
+          <h2 className="text-[#1b2a4a] text-2xl sm:text-3xl md:text-[38px] font-bold uppercase tracking-[0.04em] leading-[1.15]">
             SPAZI INTERNI PROGETTATI INTORNO A CHI LI VIVE
           </h2>
         </div>
@@ -770,7 +819,7 @@ export default function Progettazione() {
         {/* 2-Column Grid: Testo a Sinistra, Visual a Destra */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-12">
           {/* Left Column: Description */}
-          <div className="lg:col-span-6 space-y-5 text-[#3d4a66] text-[16px] font-normal leading-[1.7] max-w-[62ch]">
+          <div className="lg:col-span-6 space-y-5 text-[#3d4a66] text-[17px] md:text-[18px] font-normal leading-[1.7]">
             <p>
               Progettiamo la ristrutturazione di <strong className="text-[#1b2a4a] font-bold">abitazioni, attività commerciali e spazi per enti pubblici</strong>. Partiamo dall’uso degli ambienti e dalle esigenze di chi li abita, vi lavora o li frequenta; definiamo quindi distribuzione, materiali, arredi e illuminazione in un <strong className="text-[#1b2a4a] font-bold">progetto coordinato</strong>, attento anche agli impianti e ai dettagli esecutivi.
             </p>
@@ -866,10 +915,10 @@ export default function Progettazione() {
       <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto border-t border-[#dfe3ea]">
         {/* Header Sezione */}
         <div className="mb-8">
-          <span className="bg-[#F5C400] text-white text-[13px] font-medium uppercase tracking-[0.2em] px-2.5 py-1 rounded-[2px] inline-block mb-3 shadow-xs">
+          <span className="sec-tag mb-4 shadow-2xs">
             DIREZIONE LAVORI
           </span>
-          <h2 className="text-[#1b2a4a] text-2xl sm:text-3xl md:text-[32px] font-bold uppercase tracking-[0.05em] leading-[1.12]">
+          <h2 className="text-[#1b2a4a] text-2xl sm:text-3xl md:text-[38px] font-bold uppercase tracking-[0.04em] leading-[1.15]">
             IL PROGETTO REALIZZATO COME PREVISTO
           </h2>
         </div>
@@ -881,9 +930,9 @@ export default function Progettazione() {
             <AnimatedIronTriangle />
           </div>
 
-          {/* Right Column: Description & Metric Columns conformi al mockup */}
+          {/* Right Column: Description & Metric Columns */}
           <div className="lg:col-span-6 space-y-6">
-            <div className="space-y-4 text-[#3d4a66] text-[16px] font-normal leading-[1.7] max-w-[62ch]">
+            <div className="space-y-4 text-[#3d4a66] text-[17px] md:text-[18px] font-normal leading-[1.7]">
               <p>
                 La direzione lavori è svolta con la <strong className="text-[#1b2a4a] font-bold">conoscenza diretta dei processi costruttivi</strong>, per rispettare tempi, costi e qualità esecutiva.
               </p>
@@ -896,26 +945,26 @@ export default function Progettazione() {
             <div className="border-t border-[#dfe3ea] pt-6 mt-8">
               <div className="grid grid-cols-3 divide-x divide-[#dfe3ea]">
                 <div className="pr-4">
-                  <span className="text-[#F5C400] text-[13px] font-medium uppercase tracking-[0.16em] block mb-1">
+                  <span className="inline-block text-[#1B2A4A] text-[13px] font-bold uppercase tracking-[0.16em] border-b-2 border-[#F5C400] pb-0.5 mb-2">
                     TEMPI
                   </span>
-                  <p className="text-[13px] text-[#3d4a66] leading-snug font-normal">
+                  <p className="text-[14px] text-[#3d4a66] leading-snug font-normal">
                     cronoprogramma verificato
                   </p>
                 </div>
                 <div className="px-4">
-                  <span className="text-[#F5C400] text-[13px] font-medium uppercase tracking-[0.16em] block mb-1">
+                  <span className="inline-block text-[#1B2A4A] text-[13px] font-bold uppercase tracking-[0.16em] border-b-2 border-[#F5C400] pb-0.5 mb-2">
                     COSTI
                   </span>
-                  <p className="text-[13px] text-[#3d4a66] leading-snug font-normal">
+                  <p className="text-[14px] text-[#3d4a66] leading-snug font-normal">
                     contabilità e varianti
                   </p>
                 </div>
                 <div className="pl-4">
-                  <span className="text-[#F5C400] text-[13px] font-medium uppercase tracking-[0.16em] block mb-1">
+                  <span className="inline-block text-[#1B2A4A] text-[13px] font-bold uppercase tracking-[0.16em] border-b-2 border-[#F5C400] pb-0.5 mb-2">
                     QUALITÀ
                   </span>
-                  <p className="text-[13px] text-[#3d4a66] leading-snug font-normal">
+                  <p className="text-[14px] text-[#3d4a66] leading-snug font-normal">
                     controllo delle lavorazioni
                   </p>
                 </div>
@@ -928,23 +977,23 @@ export default function Progettazione() {
       {/* ── 7. SEZIONE 6: CTA BANNER (HAI UN PROGETTO DA SVILUPPARE?) ── */}
       <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto border-t border-[#dfe3ea]">
         <div className="mb-4">
-          <span className="bg-[#F5C400] text-white text-[13px] font-medium uppercase tracking-[0.2em] px-2.5 py-1 rounded-[2px] inline-block shadow-xs">
+          <span className="sec-tag shadow-2xs">
             CONTATTI
           </span>
         </div>
-        <div className="border-l-4 border-[#F5C400] bg-[#F9FBFC] p-6 sm:p-10 rounded-[2px] flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-2xs">
+        <div className="border border-[#dfe3ea] border-l-4 border-l-[#F5C400] bg-white p-6 sm:p-10 rounded-[2px] flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-2xs">
           <div className="space-y-1.5">
-            <h3 className="text-[#1b2a4a] text-xl sm:text-2xl md:text-[28px] font-bold uppercase tracking-[0.05em]">
+            <h3 className="text-[#1b2a4a] text-xl sm:text-2xl md:text-[28px] font-bold uppercase tracking-[0.04em]">
               HAI UN PROGETTO DA SVILUPPARE?
             </h3>
-            <p className="text-[#3d4a66] text-[16px] font-normal leading-[1.7] max-w-[62ch]">
+            <p className="text-[#3d4a66] text-[17px] md:text-[18px] font-normal leading-[1.7]">
               Raccontaci l'intervento: ti rispondiamo entro 24 ore.
             </p>
           </div>
 
           <Link
             to="/contatti"
-            className="flex-shrink-0 bg-[#1b2a4a] hover:bg-[#F5C400] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-[26px] py-[15px] rounded-[2px] transition-all flex items-center justify-between gap-4 group shadow-xs min-w-[240px]"
+            className="flex-shrink-0 bg-[#1b2a4a] hover:bg-[#F5C400] text-white hover:text-[#1b2a4a] text-[12px] font-semibold uppercase tracking-[0.2em] px-[26px] py-[15px] rounded-[2px] transition-all flex items-center justify-between gap-4 group shadow-xs min-w-[240px]"
           >
             <span>CONTATTACI</span>
             <CaretRight size={13} weight="bold" className="group-hover:translate-x-0.5 transition-transform" />

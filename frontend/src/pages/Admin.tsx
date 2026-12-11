@@ -20,7 +20,8 @@ import {
   CloudCheck,
   ArrowUp,
   ArrowDown,
-  HouseLine
+  HouseLine,
+  DotsSixVertical
 } from '@phosphor-icons/react';
 import { type Project } from '../data/projects';
 import { type Article } from '../data/articles';
@@ -83,6 +84,8 @@ export default function Admin() {
   // Portfolio State & Edit State
   const [projectList, setProjectList] = useState<Project[]>(getStoredProjects);
   const [editingProjectId, setEditingProjectId] = useState<string | null>(null);
+  const [draggedProjectIdx, setDraggedProjectIdx] = useState<number | null>(null);
+  const [dragOverProjectIdx, setDragOverProjectIdx] = useState<number | null>(null);
   const [newProject, setNewProject] = useState<Partial<Project>>({
     title: '',
     description: '',
@@ -259,6 +262,26 @@ export default function Admin() {
     const withOrders = updated.map((item, idx) => ({ ...item, order: idx + 1 }));
     setProjectList(withOrders);
     saveStoredProjects(withOrders);
+    showNotify(`✅ Progetto spostato in posizione #${targetIndex + 1}!`);
+  };
+
+  // Drag & Drop Reorder Handler for Portfolio Projects
+  const handleDropProject = (targetIndex: number) => {
+    if (draggedProjectIdx === null || draggedProjectIdx === targetIndex) {
+      setDraggedProjectIdx(null);
+      setDragOverProjectIdx(null);
+      return;
+    }
+
+    const updated = [...projectList];
+    const [moved] = updated.splice(draggedProjectIdx, 1);
+    updated.splice(targetIndex, 0, moved);
+
+    const withOrders = updated.map((item, idx) => ({ ...item, order: idx + 1 }));
+    setProjectList(withOrders);
+    saveStoredProjects(withOrders);
+    setDraggedProjectIdx(null);
+    setDragOverProjectIdx(null);
     showNotify(`✅ Progetto spostato in posizione #${targetIndex + 1}!`);
   };
 
@@ -943,8 +966,8 @@ export default function Admin() {
                 <h3 className="text-navy text-xl font-bold uppercase tracking-tighter">
                   Progetti Nel Portfolio ({projectList.length})
                 </h3>
-                <span className="text-[11px] text-navy/50 font-normal">
-                  Usa le frecce per riordinare
+                <span className="text-[11px] text-navy/60 font-medium">
+                  Trascina (drag &amp; drop) o usa le frecce per riordinare
                 </span>
               </div>
 
@@ -952,13 +975,49 @@ export default function Admin() {
                 {projectList.map((p, idx) => (
                   <div 
                     key={p.id} 
-                    className={`bg-white p-3.5 border transition-all flex items-center justify-between gap-3 rounded-[1px] ${
-                      editingProjectId === p.id ? 'border-[#F5C400] ring-2 ring-[#F5C400]/20' : 'border-navy/10 hover:border-navy/30'
+                    draggable
+                    onDragStart={(e) => {
+                      setDraggedProjectIdx(idx);
+                      e.dataTransfer.effectAllowed = 'move';
+                      e.dataTransfer.setData('text/plain', String(idx));
+                    }}
+                    onDragOver={(e) => {
+                      e.preventDefault();
+                      e.dataTransfer.dropEffect = 'move';
+                      if (dragOverProjectIdx !== idx) {
+                        setDragOverProjectIdx(idx);
+                      }
+                    }}
+                    onDragLeave={() => {
+                      if (dragOverProjectIdx === idx) {
+                        setDragOverProjectIdx(null);
+                      }
+                    }}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      handleDropProject(idx);
+                    }}
+                    onDragEnd={() => {
+                      setDraggedProjectIdx(null);
+                      setDragOverProjectIdx(null);
+                    }}
+                    className={`bg-white p-3.5 border transition-all flex items-center justify-between gap-3 rounded-[2px] cursor-grab active:cursor-grabbing ${
+                      draggedProjectIdx === idx
+                        ? 'opacity-45 border-[#F5C400] scale-[0.99]'
+                        : dragOverProjectIdx === idx
+                        ? 'border-[#F5C400] border-t-4 ring-2 ring-[#F5C400]/30'
+                        : editingProjectId === p.id
+                        ? 'border-[#F5C400] ring-2 ring-[#F5C400]/20'
+                        : 'border-navy/10 hover:border-navy/30'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
+                      {/* Drag Handle */}
+                      <div className="text-navy/40 hover:text-navy shrink-0 flex items-center" title="Trascina per riordinare">
+                        <DotsSixVertical size={18} weight="bold" />
+                      </div>
                       {/* Position Badges */}
-                      <div className="flex flex-col items-center justify-center shrink-0 w-8 h-8 bg-navy text-white text-xs font-bold font-outfit rounded-[1px]">
+                      <div className="flex flex-col items-center justify-center shrink-0 w-8 h-8 bg-navy text-white text-xs font-bold font-outfit rounded-[2px]">
                         #{idx + 1}
                       </div>
                       <img src={p.image} alt={p.title} className="w-12 h-12 object-cover bg-navy/10 border border-navy/10 shrink-0" />

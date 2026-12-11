@@ -29,16 +29,16 @@ export default function GareContactForm({ defaultGaraName = '', className = '' }
   };
 
   return (
-    <div className={`border-l-4 border-[#F5C400] bg-[#F8F9FA] p-6 sm:p-10 md:p-12 rounded-[2px] shadow-xs ${className}`}>
+    <div className={`border border-[#dfe3ea] border-l-4 border-l-[#F5C400] bg-white p-6 sm:p-10 md:p-12 rounded-[2px] shadow-xs ${className}`}>
       {/* Header & Contatti Diretti */}
       <div className="mb-6 sm:mb-8">
-        <span className="text-[#7b869d] text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] mb-2 block font-outfit">
+        <span className="text-[#7b869d] text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.2em] mb-2 block font-outfit">
           VUOI UN PREVENTIVO PER UNA GARA D'APPALTO?
         </span>
-        <h3 className="text-[#1b2a4a] text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-[0.04em] leading-tight mb-2.5 font-outfit">
+        <h3 className="text-[#1b2a4a] text-2xl sm:text-3xl md:text-[36px] font-bold uppercase tracking-[0.04em] leading-tight mb-2.5 font-outfit">
           CONTATTACI SUBITO
         </h3>
-        <p className="text-[#1b2a4a] text-[15px] sm:text-base font-medium mb-3.5 font-outfit">
+        <p className="text-[#1b2a4a] text-[16px] sm:text-[17px] font-medium mb-3.5 font-outfit">
           Ti rispondiamo entro 24 ore.
         </p>
         <div className="space-y-1">

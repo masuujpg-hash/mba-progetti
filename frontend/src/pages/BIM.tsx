@@ -10,7 +10,7 @@ export default function BIM() {
       <section className="relative h-[44vh] min-h-[320px] sm:h-[52vh] w-full flex items-center justify-center overflow-hidden bg-[#1B2A4A]">
         <div className="absolute inset-0 z-0">
           <img
-            src="/media/bim_modello_conoscenza.jpg"
+            src="/media/hero-bim.jpg"
             className="w-full h-full object-cover object-center"
             alt="Servizi BIM MBA Progetti"
           />
@@ -37,15 +37,15 @@ export default function BIM() {
       {/* ── 2. IL MODELLO COME BASE DI CONOSCENZA DELL'EDIFICIO ── */}
       <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto">
         <div className="mb-6">
-          <span className="bg-[#F5C400] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-3.5 py-1 rounded-[1px] inline-block mb-4 shadow-2xs">
+          <span className="sec-tag mb-4 shadow-2xs">
             DIGITALIZZAZIONE DEL COSTRUITO
           </span>
-          <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-[0.04em] leading-[1.15]">
+          <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-[38px] font-bold uppercase tracking-[0.04em] leading-[1.15]">
             IL MODELLO COME BASE DI CONOSCENZA DELL’EDIFICIO
           </h2>
         </div>
 
-        <div className="space-y-4 text-[#3d4a66] text-base md:text-[17px] font-normal leading-[1.65] max-w-[78ch]">
+        <div className="space-y-4 text-[#3d4a66] text-[17px] md:text-[18px] font-normal leading-[1.7] w-full">
           <p>
             Convertiamo il rilievo di <strong className="text-[#1B2A4A] font-bold">edifici e complessi esistenti</strong> in <strong className="text-[#1B2A4A] font-bold">modelli informativi</strong> e applichiamo il BIM alla progettazione di nuove opere. Operiamo grazie a <strong className="text-[#1B2A4A] font-bold">consolidati rapporti di collaborazione</strong> con professionisti specializzati in rilievo e modellazione BIM, che affiancano lo studio in ogni fase e consentono di raccogliere geometrie, materiali e dati in un’unica fonte, coordinata e verificabile.
           </p>
@@ -58,18 +58,18 @@ export default function BIM() {
       {/* ── 3. SCAN TO BIM: DALLA NUVOLA DI PUNTI AL MODELLO ── */}
       <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto border-t border-[#dfe3ea]">
         <div className="mb-4">
-          <span className="bg-[#F5C400] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-3.5 py-1 rounded-[1px] inline-block shadow-2xs">
+          <span className="sec-tag shadow-2xs">
             SCAN TO BIM
           </span>
         </div>
-        <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-[0.04em] leading-[1.15] mb-8">
+        <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-[38px] font-bold uppercase tracking-[0.04em] leading-[1.15] mb-8">
           DALLA NUVOLA DI PUNTI AL MODELLO
         </h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div className="lg:col-span-6 space-y-4 text-[#3d4a66] text-base md:text-[17px] font-normal leading-[1.65] max-w-[62ch]">
+          <div className="lg:col-span-6 space-y-4 text-[#3d4a66] text-[17px] md:text-[18px] font-normal leading-[1.7]">
             <p>
-              La nuvola di punti georeferenziata, acquisita con laser scanner e drone, viene convertita in un <strong className="text-[#1B2A4A] font-bold">modello parametrico 3D</strong> sviluppato con <strong className="text-[#1B2A4A] font-bold">Autodesk Revit</strong> e <strong className="text-[#1B2A4A] font-bold">ReCap Pro</strong> (o equivalente). Geometrie, spessori murari e componenti strutturali sono <strong className="text-[#1B2A4A] font-bold">verificati sul costruito</strong>.
+              La nuvola di punti georeferenziata, acquisita con laser scanner e drone, viene convertita in un <strong className="text-[#1B2A4A] font-bold">modello parametrico 3D</strong> sviluppato con Autodesk Revit e ReCap Pro (o equivalente). Geometrie, spessori murari e componenti strutturali sono <strong className="text-[#1B2A4A] font-bold">verificati sul costruito</strong>, non ricostruiti da disegni d'archivio.
             </p>
           </div>
           <div className="lg:col-span-6 flex items-center justify-center bg-white">
@@ -85,11 +85,11 @@ export default function BIM() {
       {/* ── 4. HBIM: IL PATRIMONIO STORICO IN UN MODELLO ── */}
       <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto border-t border-[#dfe3ea]">
         <div className="mb-4">
-          <span className="bg-[#F5C400] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-3.5 py-1 rounded-[1px] inline-block shadow-2xs">
+          <span className="sec-tag shadow-2xs">
             HBIM
           </span>
         </div>
-        <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-[0.04em] leading-[1.15] mb-8">
+        <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-[38px] font-bold uppercase tracking-[0.04em] leading-[1.15] mb-8">
           IL PATRIMONIO STORICO IN UN MODELLO
         </h2>
 
@@ -101,9 +101,9 @@ export default function BIM() {
               className="w-full max-w-[480px] h-auto max-h-[340px] object-contain"
             />
           </div>
-          <div className="lg:col-span-6 space-y-4 text-[#3d4a66] text-base md:text-[17px] font-normal leading-[1.65] max-w-[62ch]">
+          <div className="lg:col-span-6 space-y-4 text-[#3d4a66] text-[17px] md:text-[18px] font-normal leading-[1.7]">
             <p>
-              Per i <strong className="text-[#1B2A4A] font-bold">beni storici vincolati</strong> la modellazione restituisce volte, archi, murature irregolari ed elementi decorativi con il livello di dettaglio richiesto dal <strong className="text-[#1B2A4A] font-bold">restauro</strong>, e li collega alla mappatura del degrado e del quadro fessurativo.
+              Per i <strong className="text-[#1B2A4A] font-bold">beni vincolati</strong> la modellazione restituisce volte, archi, murature irregolari ed elementi decorativi con il livello di dettaglio richiesto dal restauro, e li collega alla <strong className="text-[#1B2A4A] font-bold">mappatura del degrado</strong> e del quadro fessurativo.
             </p>
           </div>
         </div>
@@ -112,18 +112,18 @@ export default function BIM() {
       {/* ── 5. BIM PER LA PROGETTAZIONE: UN UNICO MODELLO PER TUTTE LE DISCIPLINE ── */}
       <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto border-t border-[#dfe3ea]">
         <div className="mb-4">
-          <span className="bg-[#F5C400] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-3.5 py-1 rounded-[1px] inline-block shadow-2xs">
+          <span className="sec-tag shadow-2xs">
             BIM PER LA PROGETTAZIONE
           </span>
         </div>
-        <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-[0.04em] leading-[1.15] mb-8">
+        <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-[38px] font-bold uppercase tracking-[0.04em] leading-[1.15] mb-8">
           UN UNICO MODELLO PER TUTTE LE DISCIPLINE
         </h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div className="lg:col-span-6 space-y-4 text-[#3d4a66] text-base md:text-[17px] font-normal leading-[1.65] max-w-[62ch] order-2 lg:order-1">
+          <div className="lg:col-span-6 space-y-4 text-[#3d4a66] text-[17px] md:text-[18px] font-normal leading-[1.7] order-2 lg:order-1">
             <p>
-              Nelle nuove opere <strong className="text-[#1B2A4A] font-bold">architettura, strutture e impianti</strong> confluiscono in un modello coordinato, che consente di verificare le interferenze prima del cantiere e di <strong className="text-[#1B2A4A] font-bold">validare le informazioni</strong> condivise tra i progettisti.
+              Nelle nuove opere <strong className="text-[#1B2A4A] font-bold">architettura, strutture e impianti</strong> confluiscono in un modello coordinato: le interferenze emergono prima del cantiere e le informazioni condivise tra i progettisti vengono <strong className="text-[#1B2A4A] font-bold">validate</strong> a ogni revisione.
             </p>
           </div>
           <div className="lg:col-span-6 flex items-center justify-center bg-white order-1 lg:order-2">
@@ -139,11 +139,11 @@ export default function BIM() {
       {/* ── 6. MODELLI AS BUILT E DATI: INFORMAZIONI PRONTE PER ESSERE USATE ── */}
       <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto border-t border-[#dfe3ea]">
         <div className="mb-4">
-          <span className="bg-[#F5C400] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-3.5 py-1 rounded-[1px] inline-block shadow-2xs">
-            MODELLI AS BUILT E DATI
+          <span className="sec-tag shadow-2xs">
+            MODELLI AS BUILT
           </span>
         </div>
-        <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-[0.04em] leading-[1.15] mb-8">
+        <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-[38px] font-bold uppercase tracking-[0.04em] leading-[1.15] mb-8">
           INFORMAZIONI PRONTE PER ESSERE USATE
         </h2>
 
@@ -155,21 +155,21 @@ export default function BIM() {
               className="w-full max-w-[480px] h-auto max-h-[340px] object-contain"
             />
           </div>
-          <div className="lg:col-span-6 space-y-4 text-[#3d4a66] text-base md:text-[17px] font-normal leading-[1.65] max-w-[62ch]">
+          <div className="lg:col-span-6 space-y-4 text-[#3d4a66] text-[17px] md:text-[18px] font-normal leading-[1.7]">
             <p>
-              Il modello <strong className="text-[#1B2A4A] font-bold">as built</strong> fotografa l'opera come realizzata e organizza <strong className="text-[#1B2A4A] font-bold">dataset 2D e 3D interoperabili</strong>, pronti per l'integrazione nei flussi di lavoro di committenti e gestori: manutenzione, ristrutturazioni, nuove progettazioni.
+              Il <strong className="text-[#1B2A4A] font-bold">modello as built</strong> restituisce l'opera come realizzata e associa a ogni elemento i suoi dati: materiali, spessori, impianti. Ne derivano <strong className="text-[#1B2A4A] font-bold">dataset 2D e 3D interoperabili</strong>, utili per manutenzione, ristrutturazioni e nuove progettazioni.
             </p>
           </div>
         </div>
 
         {/* Riga inferiore GARE OEV */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-8 border-t border-[#dfe3ea]">
-          <p className="text-[#3d4a66] text-sm sm:text-[15px] max-w-[66ch]">
-            Rilievo e modello sono strumenti che lo studio mette a disposizione delle <strong className="text-[#1B2A4A] font-semibold">offerte tecniche migliorative</strong>: verificano lo stato di fatto e rendono misurabili le proposte.
+          <p className="text-[#3d4a66] text-[16px] sm:text-[17px]">
+            Rilievo e modello sono anche strumenti delle <strong className="text-[#1B2A4A] font-semibold">offerte tecniche migliorative</strong>: verificano lo stato di fatto e rendono misurabili le proposte.
           </p>
           <Link
             to="/servizi/gare"
-            className="border border-[#1B2A4A]/25 hover:border-[#F5C400] text-[#1B2A4A] hover:text-[#F5C400] px-[26px] py-[14px] rounded-[2px] text-[11px] font-medium uppercase tracking-[0.2em] transition-colors inline-flex items-center justify-between gap-4 min-w-[200px] shrink-0 group"
+            className="border border-[#1B2A4A]/25 hover:border-[#F5C400] hover:bg-[#F5C400] text-[#1B2A4A] px-[26px] py-[14px] rounded-[2px] text-[12px] font-semibold uppercase tracking-[0.2em] transition-colors inline-flex items-center justify-between gap-4 min-w-[200px] shrink-0 group"
           >
             <span>GARE OEV</span>
             <CaretRight size={14} weight="bold" className="group-hover:translate-x-0.5 transition-transform" />
@@ -180,22 +180,22 @@ export default function BIM() {
       {/* ── 7. BANNER CONTATTI ── */}
       <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto border-t border-[#dfe3ea]">
         <div className="mb-4">
-          <span className="bg-[#F5C400] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-3.5 py-1 rounded-[1px] inline-block shadow-2xs">
+          <span className="sec-tag shadow-2xs">
             CONTATTI
           </span>
         </div>
-        <div className="bg-[#F9FBFC] border-l-4 border-[#F5C400] p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xs rounded-[2px]">
+        <div className="bg-white border border-[#dfe3ea] border-l-4 border-l-[#F5C400] p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xs rounded-[2px]">
           <div>
             <h3 className="text-[#1B2A4A] text-xl sm:text-2xl md:text-[28px] font-bold uppercase tracking-[0.04em] leading-[1.15]">
               HAI BISOGNO DI UN MODELLO BIM?
             </h3>
-            <p className="text-[#3d4a66] text-base font-normal leading-[1.65] mt-2 max-w-[62ch]">
+            <p className="text-[#3d4a66] text-[17px] md:text-[18px] font-normal leading-[1.7] mt-2">
               Indicaci l'edificio e l'uso previsto: definiamo insieme il livello di dettaglio.
             </p>
           </div>
           <Link
             to="/contatti"
-            className="bg-[#1B2A4A] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-[26px] py-[15px] hover:bg-[#F5C400] transition-colors inline-flex items-center justify-between gap-4 rounded-[2px] shadow-sm shrink-0 min-w-[240px] group"
+            className="bg-[#1B2A4A] text-white text-[12px] font-semibold uppercase tracking-[0.2em] px-[26px] py-[15px] hover:bg-[#F5C400] hover:text-[#1B2A4A] transition-colors inline-flex items-center justify-between gap-4 rounded-[2px] shadow-sm shrink-0 min-w-[240px] group"
           >
             <span>CONTATTACI</span>
             <CaretRight size={14} weight="bold" className="group-hover:translate-x-0.5 transition-transform" />

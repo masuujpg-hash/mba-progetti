@@ -45,13 +45,13 @@ export default function Risorse() {
       {/* ── EDITORIAL HEADER + FILTRI CATEGORIA ── */}
       <section className="pt-28 sm:pt-36 pb-8 px-6 max-w-7xl mx-auto">
         <div className="w-6 h-[2px] bg-[#F5C400] mb-4" />
-        <span className="text-[#7b869d] text-[11px] font-medium uppercase tracking-[0.2em] block mb-2">
+        <span className="text-[#7b869d] text-[12px] font-semibold uppercase tracking-[0.2em] block mb-2">
           APPROFONDIMENTI
         </span>
-        <h1 className="text-[#1B2A4A] text-4xl sm:text-5xl md:text-[52px] font-bold tracking-tight leading-[1.08] mb-3">
-          MBA News.
+        <h1 className="text-[#1B2A4A] text-4xl sm:text-5xl md:text-[56px] font-bold uppercase tracking-[0.04em] leading-[1.05] mb-3">
+          MBA News
         </h1>
-        <p className="text-[#3d4a66] text-[15px] sm:text-base font-normal max-w-[62ch] leading-[1.65] mb-10">
+        <p className="text-[#3d4a66] text-[17px] md:text-[18px] font-normal w-full leading-[1.7] mb-10">
           Normativa, strategie e prospettive sugli appalti pubblici.
         </p>
 
@@ -80,8 +80,8 @@ export default function Risorse() {
       {/* ── ELENCO ARTICOLI ── */}
       <section className="pb-20 sm:pb-28 px-6 max-w-7xl mx-auto">
         {filteredArticles.length === 0 ? (
-          <div className="py-16 text-center border border-[#dfe3ea] rounded-[2px] bg-[#f8f9fb]">
-            <p className="text-[#3d4a66] text-base">
+          <div className="py-16 text-center border border-[#dfe3ea] rounded-[2px] bg-white">
+            <p className="text-[#3d4a66] text-[17px]">
               Nessun articolo disponibile per questa categoria al momento.
             </p>
           </div>
@@ -102,13 +102,13 @@ export default function Risorse() {
                 </div>
                 <div className="lg:col-span-6 flex flex-col justify-between">
                   <div>
-                    <span className="text-[#7b869d] text-[11px] font-medium uppercase tracking-[0.2em] block mb-3">
+                    <span className="text-[#7b869d] text-[12px] font-semibold uppercase tracking-[0.2em] block mb-3">
                       01 / {featuredArticle.category}
                     </span>
-                    <h2 className="text-[#1B2A4A] text-2xl sm:text-[28px] lg:text-[30px] font-bold leading-[1.2] mb-4 group-hover:text-[#F5C400] transition-colors">
+                    <h2 className="text-[#1B2A4A] text-2xl sm:text-[30px] lg:text-[34px] font-bold leading-[1.2] mb-4 group-hover:text-[#1B2A4A]/75 transition-colors">
                       {featuredArticle.title}
                     </h2>
-                    <p className="text-[#3d4a66] text-[15px] sm:text-base font-normal leading-[1.65] mb-8 max-w-[56ch]">
+                    <p className="text-[#3d4a66] text-[16px] sm:text-[17px] font-normal leading-[1.7] mb-8">
                       {featuredArticle.excerpt}
                     </p>
                   </div>
@@ -144,13 +144,13 @@ export default function Risorse() {
                             className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
                           />
                         </div>
-                        <span className="text-[#7b869d] text-[11px] font-medium uppercase tracking-[0.2em] block mb-2.5">
+                        <span className="text-[#7b869d] text-[12px] font-semibold uppercase tracking-[0.2em] block mb-2.5">
                           {num} / {article.category}
                         </span>
-                        <h3 className="text-[#1B2A4A] text-xl sm:text-[22px] font-bold leading-[1.25] mb-3 group-hover:text-[#F5C400] transition-colors">
+                        <h3 className="text-[#1B2A4A] text-xl sm:text-[22px] font-bold leading-[1.25] mb-3 group-hover:text-[#1B2A4A]/75 transition-colors">
                           {article.title}
                         </h3>
-                        <p className="text-[#3d4a66] text-[15px] font-normal leading-[1.65] mb-6 line-clamp-3">
+                        <p className="text-[#3d4a66] text-[15px] sm:text-[16px] font-normal leading-[1.65] mb-6 line-clamp-3">
                           {article.excerpt}
                         </p>
                       </div>

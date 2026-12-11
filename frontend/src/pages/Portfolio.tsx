@@ -21,28 +21,30 @@ export default function Portfolio() {
   return (
     <div className="bg-white selection:bg-navy selection:text-white overflow-x-hidden">
       
-      {/* ── PORTFOLIO HERO CON SFUMATURA ORIGINALE ── */}
-      <section className="relative min-h-[50vh] md:h-[55vh] w-full flex items-center justify-center overflow-hidden bg-navy">
+      {/* ── PORTFOLIO HERO UNIFICATO A LO STUDIO ── */}
+      <section className="relative h-[44vh] min-h-[320px] sm:h-[52vh] w-full flex items-center justify-center overflow-hidden bg-[#1B2A4A] font-outfit">
         <div className="absolute inset-0 z-0">
           <img 
             src="/media/header_3.jpg" 
             alt="Portfolio background"
-            className="w-full h-full object-cover grayscale opacity-25"
+            className="w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-navy via-navy/60 to-white" />
+          <div className="absolute inset-0 bg-[#1B2A4A]/60 mix-blend-multiply" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1B2A4A]/80 via-[#1B2A4A]/40 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-16 sm:h-24 bg-gradient-to-b from-transparent via-white/40 to-white pointer-events-none" />
         </div>
 
-        <div className="relative z-10 text-center px-6 max-w-4xl mx-auto py-16">
+        <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <span className="text-white/80 text-[11px] font-medium uppercase tracking-[0.2em] mb-4 block">
+            <div className="text-white/95 text-xs sm:text-[13px] font-medium uppercase tracking-[0.25em] mb-2.5">
               PROGETTI SELEZIONATI
-            </span>
-            <h1 className="text-white text-[clamp(34px,4.5vw,60px)] font-medium uppercase tracking-[-0.03em] leading-[1.05] mb-4">
-               ARCHIVIO OPERE
+            </div>
+            <h1 className="text-white text-4xl sm:text-5xl md:text-[56px] font-bold uppercase tracking-[0.04em] leading-[1.05] drop-shadow-sm">
+              ARCHIVIO OPERE
             </h1>
           </motion.div>
         </div>
@@ -60,22 +62,22 @@ export default function Portfolio() {
       {/* ── BANNER CONTATTI ── */}
       <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto border-t border-[#dfe3ea]">
         <div className="mb-4">
-          <span className="bg-[#F5C400] text-white text-[13px] font-medium uppercase tracking-[0.2em] px-2.5 py-1 rounded-[2px] inline-block shadow-xs">
+          <span className="sec-tag shadow-2xs">
             CONTATTI
           </span>
         </div>
-        <div className="bg-[#F9FBFC] border-l-4 border-[#F5C400] p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xs rounded-[2px]">
+        <div className="bg-white border border-[#dfe3ea] border-l-4 border-l-[#F5C400] p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xs rounded-[2px]">
           <div>
-            <h3 className="text-[#1b2a4a] text-xl sm:text-2xl md:text-[28px] font-bold uppercase tracking-[0.05em] leading-[1.15]">
+            <h3 className="text-[#1b2a4a] text-xl sm:text-2xl md:text-[28px] font-bold uppercase tracking-[0.04em] leading-[1.15]">
               VUOI PRESENTARE UN'OFFERTA MIGLIORATIVA VINCENTE?
             </h3>
-            <p className="text-[#3d4a66] text-[16px] font-normal leading-[1.7] mt-2 max-w-[62ch]">
+            <p className="text-[#3d4a66] text-[17px] md:text-[18px] font-normal leading-[1.7] mt-2">
               Richiedi uno studio di fattibilità tecnica per la tua prossima gara OEPV.
             </p>
           </div>
           <Link
             to="/contatti"
-            className="bg-[#1b2a4a] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-[26px] py-[15px] hover:bg-[#F5C400] transition-colors inline-flex items-center justify-between gap-4 rounded-[2px] shadow-sm shrink-0 min-w-[240px]"
+            className="bg-[#1b2a4a] text-white text-[12px] font-semibold uppercase tracking-[0.2em] px-[26px] py-[15px] hover:bg-[#F5C400] hover:text-[#1b2a4a] transition-colors inline-flex items-center justify-between gap-4 rounded-[2px] shadow-sm shrink-0 min-w-[240px]"
           >
             <span>RICHIEDI UNA CONSULENZA</span>
             <span>&gt;</span>

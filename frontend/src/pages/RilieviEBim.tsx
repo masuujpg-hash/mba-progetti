@@ -33,7 +33,7 @@ export default function RilieviEBim() {
       <section className="relative h-[44vh] min-h-[320px] sm:h-[52vh] w-full flex items-center justify-center overflow-hidden bg-[#1B2A4A]">
         <div className="absolute inset-0 z-0">
           <img
-            src="/media/bim_modello_conoscenza.jpg"
+            src="/media/hero-rilievi-bim.jpg"
             className="w-full h-full object-cover object-center"
             alt="MBA Progetti Rilievi e BIM"
           />
@@ -61,14 +61,14 @@ export default function RilieviEBim() {
       {/* ── 2. SCEGLI LA SEZIONE ── */}
       <section className="py-14 sm:py-20 px-6 max-w-7xl mx-auto">
         <div className="mb-4">
-          <span className="bg-[#F5C400] text-white text-[11px] font-medium tracking-[0.2em] px-3.5 py-1 rounded-[1px] uppercase inline-block shadow-2xs">
+          <span className="sec-tag shadow-2xs">
             SCEGLI LA SEZIONE
           </span>
         </div>
-        <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-4xl font-bold tracking-[0.04em] uppercase leading-[1.15] mb-5">
+        <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-[38px] font-bold tracking-[0.04em] uppercase leading-[1.15] mb-5">
           DAL DATO RILEVATO AL MODELLO INFORMATIVO
         </h2>
-        <p className="text-[#3d4a66] text-base md:text-[17px] font-normal leading-[1.65] max-w-[62ch] mb-12">
+        <p className="text-[#3d4a66] text-[17px] md:text-[18px] font-normal leading-[1.7] w-full mb-12">
           Due sezioni complementari: il <strong className="font-semibold text-[#1B2A4A]">rilievo</strong> documenta con precisione lo stato di fatto, i <strong className="font-semibold text-[#1B2A4A]">servizi BIM</strong> lo trasformano in un modello parametrico utilizzabile in progetto e in cantiere.
         </p>
 
@@ -79,9 +79,9 @@ export default function RilieviEBim() {
               <Link
                 key={sec.id}
                 to={sec.to}
-                className="group bg-white border border-[#dfe3ea] rounded-[2px] overflow-hidden shadow-xs hover:shadow-md hover:border-[#1B2A4A]/30 transition-all duration-300 flex flex-col"
+                className="group bg-white border border-[#dfe3ea] rounded-[2px] overflow-hidden shadow-xs hover:shadow-md hover:border-[#F5C400] transition-all duration-300 flex flex-col"
               >
-                <div className="aspect-[16/10] w-full overflow-hidden bg-[#eef1f4] border-b border-[#dfe3ea]">
+                <div className="aspect-[16/10] w-full overflow-hidden bg-white border-b border-[#dfe3ea]">
                   <img
                     src={sec.img}
                     alt={sec.alt}
@@ -90,7 +90,7 @@ export default function RilieviEBim() {
                 </div>
                 <div className="p-6 sm:p-8 flex flex-col flex-1 justify-between">
                   <div>
-                    <div className="text-[#F5C400] text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] mb-3">
+                    <div className="inline-block text-[#1B2A4A] text-[12px] font-bold uppercase tracking-[0.18em] border-b-2 border-[#F5C400] pb-0.5 mb-3">
                       {sec.tag}
                     </div>
                     <div className="flex items-center gap-3 mb-3">
@@ -99,12 +99,12 @@ export default function RilieviEBim() {
                         {sec.title}
                       </h3>
                     </div>
-                    <p className="text-[#3d4a66] text-[15px] sm:text-base font-normal leading-[1.65] mb-6">
+                    <p className="text-[#3d4a66] text-[16px] sm:text-[17px] font-normal leading-[1.65] mb-6">
                       {sec.desc}
                     </p>
                   </div>
-                  <div className="inline-flex items-center justify-between pt-4 border-t border-[#dfe3ea]/70 text-[#1B2A4A] group-hover:text-[#F5C400] text-xs font-semibold uppercase tracking-[0.2em] transition-colors">
-                    <span>SCOPRI LA SEZIONE</span>
+                  <div className="inline-flex items-center justify-between pt-4 border-t border-[#dfe3ea]/70 text-[#1B2A4A] text-[12px] font-bold uppercase tracking-[0.2em] transition-colors">
+                    <span className="border-b-2 border-[#F5C400] pb-0.5">SCOPRI LA SEZIONE</span>
                     <CaretRight size={14} weight="bold" className="group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
@@ -117,3 +117,4 @@ export default function RilieviEBim() {
     </div>
   );
 }
+

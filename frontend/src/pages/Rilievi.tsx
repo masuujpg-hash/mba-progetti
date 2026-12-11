@@ -37,7 +37,7 @@ export default function Rilievi() {
       <section className="relative h-[44vh] min-h-[320px] sm:h-[52vh] w-full flex items-center justify-center overflow-hidden bg-[#1B2A4A]">
         <div className="absolute inset-0 z-0">
           <img
-            src="/media/team_rilievi.jpg"
+            src="/media/hero-rilievi.jpg"
             className="w-full h-full object-cover object-center"
             alt="Rilievi Digitali e Laser Scanner"
           />
@@ -65,30 +65,24 @@ export default function Rilievi() {
       {/* ── 2. COLLABORAZIONE CON STUDIO ILARIO DI BUCCIO ── */}
       <section className="pt-12 sm:pt-16 pb-6 px-6 max-w-7xl mx-auto">
         <div className="mb-4">
-          <span className="bg-[#F5C400] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-3.5 py-1 rounded-[1px] inline-block shadow-2xs">
+          <span className="sec-tag shadow-2xs">
             IN COLLABORAZIONE CON
           </span>
         </div>
-        <div className="bg-[#f8f9fb] border border-[#dfe3ea] p-6 sm:p-8 rounded-[2px] flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-10">
-          <div className="shrink-0 flex items-center gap-3 sm:pr-8 sm:border-r sm:border-[#dfe3ea]">
-            <div className="w-11 h-11 rounded-full border-2 border-[#1B2A4A] flex items-center justify-center text-[#1B2A4A] font-bold text-xs tracking-wider">
-              DB
-            </div>
-            <div>
-              <div className="text-[#1B2A4A] text-lg font-bold tracking-[0.06em] leading-none">
-                DI BIM
-              </div>
-              <div className="text-[#7b869d] text-[10px] font-medium uppercase tracking-[0.2em] mt-1">
-                ENGINEERING
-              </div>
-            </div>
+        <div className="bg-white border border-[#dfe3ea] p-6 sm:p-8 rounded-[2px] flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-10">
+          <div className="shrink-0 flex items-center justify-center sm:pr-8 sm:border-r sm:border-[#dfe3ea]">
+            <img
+              src="/media/logo-di-bim.jpg"
+              alt="Di BiM Engineering"
+              className="h-14 sm:h-16 w-auto object-contain"
+            />
           </div>
           <div className="flex-1">
-            <span className="text-[#F5C400] text-[11px] font-medium uppercase tracking-[0.2em] block mb-1.5">
+            <span className="inline-block text-[#1B2A4A] text-[12px] font-bold uppercase tracking-[0.18em] border-b-2 border-[#F5C400] pb-0.5 mb-2">
               COLLABORAZIONE
             </span>
-            <p className="text-[#3d4a66] text-[15px] sm:text-base font-normal leading-[1.65] max-w-[66ch]">
-              Per le attività di rilievo lo studio MBA collabora con lo <strong className="text-[#1B2A4A] font-bold">studio dell'ing. Ilario Di Buccio</strong>, specialista di rilievi e modellazione BIM. L'incarico resta coordinato dall'arch. Mario Biondi, interlocutore unico per la committenza.
+            <p className="text-[#3d4a66] text-[16px] sm:text-[17px] font-normal leading-[1.7] w-full">
+              Per le attività di rilievo lo studio collabora con <strong className="text-[#1B2A4A] font-bold">Di BiM Engineering</strong> (studio dell'ing. Ilario Di Buccio), specialista di rilievi e modellazione BIM. Su questi affiancamenti si è consolidato un gruppo di lavoro che consente di gestire insieme ogni fase, dal rilievo al progetto, con un unico interlocutore per la committenza.
             </p>
           </div>
         </div>
@@ -97,7 +91,7 @@ export default function Rilievi() {
       {/* ── 3. STRUMENTAZIONE + INTRO ── */}
       <section className="py-10 sm:py-14 px-6 max-w-7xl mx-auto">
         <div className="mb-3">
-          <span className="text-[#F5C400] text-[11px] font-semibold uppercase tracking-[0.2em]">
+          <span className="inline-block text-[#1B2A4A] text-[12px] font-bold uppercase tracking-[0.18em] border-b-2 border-[#F5C400] pb-0.5">
             STRUMENTAZIONE
           </span>
         </div>
@@ -166,12 +160,12 @@ export default function Rilievi() {
         </div>
 
         {/* Titolo Intro */}
-        <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-[0.04em] leading-[1.15] mb-8">
+        <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-[38px] font-bold uppercase tracking-[0.04em] leading-[1.15] mb-8">
           DOCUMENTARE CON PRECISIONE PER INTERVENIRE CON QUALITÀ
         </h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div className="lg:col-span-6 space-y-4 text-[#3d4a66] text-base md:text-[17px] font-normal leading-[1.65] max-w-[62ch]">
+          <div className="lg:col-span-6 space-y-4 text-[#3d4a66] text-[17px] md:text-[18px] font-normal leading-[1.7]">
             <p>
               Prima di progettare, restaurare o proporre migliorie in gara occorre sapere come è fatto davvero l’esistente. Con <strong className="text-[#1B2A4A] font-bold">laser scanner 3D, droni fotogrammetrici e stazioni GNSS</strong> acquisiamo dati metrici georeferenziati di edifici, complessi storici e infrastrutture, e ne ricaviamo <strong className="text-[#1B2A4A] font-bold">elaborati 2D e 3D, ortofoto e mappature del degrado</strong>.
             </p>
@@ -192,11 +186,11 @@ export default function Rilievi() {
       {/* 4A: LASER SCANNER 3D */}
       <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto border-t border-[#dfe3ea]">
         <div className="mb-4">
-          <span className="bg-[#F5C400] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-3.5 py-1 rounded-[1px] inline-block shadow-2xs">
+          <span className="sec-tag shadow-2xs">
             LASER SCANNER 3D
           </span>
         </div>
-        <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-[0.04em] leading-[1.15] mb-8">
+        <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-[38px] font-bold uppercase tracking-[0.04em] leading-[1.15] mb-8">
           NUVOLE DI PUNTI A PRECISIONE MILLIMETRICA
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -207,7 +201,7 @@ export default function Rilievi() {
               className="w-full max-w-[360px] h-auto max-h-[320px] object-contain"
             />
           </div>
-          <div className="lg:col-span-6 space-y-4 text-[#3d4a66] text-base md:text-[17px] font-normal leading-[1.65] max-w-[62ch]">
+          <div className="lg:col-span-6 space-y-4 text-[#3d4a66] text-[17px] md:text-[18px] font-normal leading-[1.7]">
             <p>
               Scansioni ad alta definizione con <strong className="text-[#1B2A4A] font-bold">laser scanner terrestre</strong> (Leica BLK360 o equivalente): nuvole di punti georeferenziate e immagini sferiche HDR per edifici esistenti, complessi storici e interni dalla <strong className="text-[#1B2A4A] font-bold">geometria complessa</strong>.
             </p>
@@ -218,15 +212,15 @@ export default function Rilievi() {
       {/* 4B: DRONE */}
       <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto border-t border-[#dfe3ea]">
         <div className="mb-4">
-          <span className="bg-[#F5C400] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-3.5 py-1 rounded-[1px] inline-block shadow-2xs">
+          <span className="sec-tag shadow-2xs">
             DRONE
           </span>
         </div>
-        <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-[0.04em] leading-[1.15] mb-8">
+        <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-[38px] font-bold uppercase tracking-[0.04em] leading-[1.15] mb-8">
           AEROFOTOGRAMMETRIA E ISPEZIONI DALL'ALTO
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div className="lg:col-span-6 space-y-4 text-[#3d4a66] text-base md:text-[17px] font-normal leading-[1.65] max-w-[62ch] order-2 lg:order-1">
+          <div className="lg:col-span-6 space-y-4 text-[#3d4a66] text-[17px] md:text-[18px] font-normal leading-[1.7] order-2 lg:order-1">
             <p>
               Voli con <strong className="text-[#1B2A4A] font-bold">drone DJI Mavic 3 Enterprise</strong> dotato di modulo RTK: ortofoto, modelli digitali del terreno e ispezioni di <strong className="text-[#1B2A4A] font-bold">coperture, facciate e aree non accessibili</strong>, senza ponteggi e in sicurezza.
             </p>
@@ -244,11 +238,11 @@ export default function Rilievi() {
       {/* 4C: TOPOGRAFIA */}
       <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto border-t border-[#dfe3ea]">
         <div className="mb-4">
-          <span className="bg-[#F5C400] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-3.5 py-1 rounded-[1px] inline-block shadow-2xs">
+          <span className="sec-tag shadow-2xs">
             TOPOGRAFIA
           </span>
         </div>
-        <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-[0.04em] leading-[1.15] mb-8">
+        <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-[38px] font-bold uppercase tracking-[0.04em] leading-[1.15] mb-8">
           UN UNICO SISTEMA DI RIFERIMENTO
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -261,7 +255,7 @@ export default function Rilievi() {
               />
             </div>
           </div>
-          <div className="lg:col-span-6 space-y-4 text-[#3d4a66] text-base md:text-[17px] font-normal leading-[1.65] max-w-[62ch]">
+          <div className="lg:col-span-6 space-y-4 text-[#3d4a66] text-[17px] md:text-[18px] font-normal leading-[1.7]">
             <p>
               Reti di inquadramento, capisaldi e punti di controllo con <strong className="text-[#1B2A4A] font-bold">strumentazione GNSS</strong>: scansioni e voli vengono riferiti allo stesso sistema di coordinate, con <strong className="text-[#1B2A4A] font-bold">precisione centimetrica</strong>, e restano confrontabili nel tempo.
             </p>
@@ -272,15 +266,15 @@ export default function Rilievi() {
       {/* 4D: PATRIMONIO */}
       <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto border-t border-[#dfe3ea]">
         <div className="mb-4">
-          <span className="bg-[#F5C400] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-3.5 py-1 rounded-[1px] inline-block shadow-2xs">
+          <span className="sec-tag shadow-2xs">
             PATRIMONIO
           </span>
         </div>
-        <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-[0.04em] leading-[1.15] mb-8">
+        <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-[38px] font-bold uppercase tracking-[0.04em] leading-[1.15] mb-8">
           AREE ARCHEOLOGICHE E COMPLESSI MONUMENTALI
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div className="lg:col-span-6 space-y-4 text-[#3d4a66] text-base md:text-[17px] font-normal leading-[1.65] max-w-[62ch] order-2 lg:order-1">
+          <div className="lg:col-span-6 space-y-4 text-[#3d4a66] text-[17px] md:text-[18px] font-normal leading-[1.7] order-2 lg:order-1">
             <p>
               Laser scanner e fotogrammetria da drone si integrano in <strong className="text-[#1B2A4A] font-bold">modelli 3D texturizzati</strong> che restituiscono forma, materiali e stato di conservazione, base per la <strong className="text-[#1B2A4A] font-bold">mappatura del degrado</strong> e per il progetto di restauro.
             </p>
@@ -298,11 +292,11 @@ export default function Rilievi() {
       {/* 4E: RESTITUZIONE */}
       <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto border-t border-[#dfe3ea]">
         <div className="mb-4">
-          <span className="bg-[#F5C400] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-3.5 py-1 rounded-[1px] inline-block shadow-2xs">
+          <span className="sec-tag shadow-2xs">
             RESTITUZIONE
           </span>
         </div>
-        <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-[0.04em] leading-[1.15] mb-8">
+        <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-[38px] font-bold uppercase tracking-[0.04em] leading-[1.15] mb-8">
           DALLA NUVOLA AL DISEGNO
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -313,7 +307,7 @@ export default function Rilievi() {
               className="w-full max-w-[480px] h-auto max-h-[340px] object-contain"
             />
           </div>
-          <div className="lg:col-span-6 space-y-4 text-[#3d4a66] text-base md:text-[17px] font-normal leading-[1.65] max-w-[62ch]">
+          <div className="lg:col-span-6 space-y-4 text-[#3d4a66] text-[17px] md:text-[18px] font-normal leading-[1.7]">
             <p>
               Piante, prospetti e sezioni vettoriali sono ricavati dalla nuvola di punti e <strong className="text-[#1B2A4A] font-bold">verificati per sovrapposizione</strong>: ogni elaborato corrisponde al costruito, compresi gli spessori murari e gli ambienti non visibili.
             </p>
@@ -324,11 +318,11 @@ export default function Rilievi() {
       {/* ── 5. METODO: DAL SOPRALLUOGO ALLA RESTITUZIONE ── */}
       <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto border-t border-[#dfe3ea]">
         <div className="mb-4">
-          <span className="bg-[#F5C400] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-3.5 py-1 rounded-[1px] inline-block shadow-2xs">
+          <span className="sec-tag shadow-2xs">
             METODO
           </span>
         </div>
-        <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-[0.04em] leading-[1.15] mb-10">
+        <h2 className="text-[#1B2A4A] text-2xl sm:text-3xl md:text-[38px] font-bold uppercase tracking-[0.04em] leading-[1.15] mb-10">
           DAL SOPRALLUOGO ALLA RESTITUZIONE
         </h2>
 
@@ -377,24 +371,24 @@ export default function Rilievi() {
       </section>
 
       {/* ── 6. BANNER CONTATTI ── */}
-      <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto">
+      <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto border-t border-[#dfe3ea]">
         <div className="mb-4">
-          <span className="bg-[#F5C400] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-3.5 py-1 rounded-[1px] inline-block shadow-2xs">
+          <span className="sec-tag shadow-2xs">
             CONTATTI
           </span>
         </div>
-        <div className="bg-[#f4f6f9] border-l-4 border-[#F5C400] p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xs rounded-[2px]">
+        <div className="bg-white border border-[#dfe3ea] border-l-4 border-l-[#F5C400] p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xs rounded-[2px]">
           <div>
-            <h3 className="text-[#1B2A4A] text-xl sm:text-2xl md:text-[26px] font-bold uppercase tracking-[0.04em] leading-[1.15]">
+            <h3 className="text-[#1B2A4A] text-xl sm:text-2xl md:text-[28px] font-bold uppercase tracking-[0.04em] leading-[1.15]">
               TI SERVE UN RILIEVO?
             </h3>
-            <p className="text-[#3d4a66] text-[15px] sm:text-base font-normal leading-[1.65] mt-2 max-w-[62ch]">
+            <p className="text-[#3d4a66] text-[17px] md:text-[18px] font-normal leading-[1.7] mt-2">
               Raccontaci l'immobile o il cantiere: valutiamo insieme metodo e tempi di acquisizione.
             </p>
           </div>
           <Link
             to="/contatti"
-            className="bg-[#1B2A4A] text-white text-[11px] font-medium uppercase tracking-[0.2em] px-[26px] py-[15px] hover:bg-[#F5C400] transition-colors inline-flex items-center justify-between gap-4 rounded-[2px] shadow-sm shrink-0 min-w-[220px] group"
+            className="bg-[#1B2A4A] text-white text-[12px] font-semibold uppercase tracking-[0.2em] px-[26px] py-[15px] hover:bg-[#F5C400] hover:text-[#1B2A4A] transition-colors inline-flex items-center justify-between gap-4 rounded-[2px] shadow-sm shrink-0 min-w-[240px] group"
           >
             <span>CONTATTACI</span>
             <CaretRight size={14} weight="bold" className="group-hover:translate-x-0.5 transition-transform" />
