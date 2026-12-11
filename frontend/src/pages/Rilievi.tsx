@@ -188,9 +188,9 @@ export default function Rilievi() {
 
           <div className="lg:col-span-6 flex items-center justify-center bg-white">
             <img
-              src="/media/rilievi_nuvola_punti.jpg"
+              src="/media/rilievi-intro-villa.jpg"
               alt="Rilievo Laser Scanner Nuvola di Punti"
-              className="w-full h-auto max-h-[360px] object-contain"
+              className="w-full h-auto max-h-[380px] object-contain"
             />
           </div>
         </div>
