@@ -158,13 +158,13 @@ export default function Home() {
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col items-center w-full"
           >
-            {/* Titolo leggero e arioso su una sola riga */}
-            <h1 className="text-white text-[22px] min-[380px]:text-[25px] sm:text-4xl md:text-[46px] lg:text-[54px] font-light uppercase tracking-[0.14em] sm:tracking-[0.26em] md:tracking-[0.34em] leading-[1.1] mb-5 sm:mb-7 font-outfit text-center whitespace-nowrap">
+            {/* Titolo leggero, grande e arioso su una sola riga */}
+            <h1 className="text-white text-[24px] min-[380px]:text-[28px] sm:text-5xl md:text-[58px] lg:text-[68px] xl:text-[74px] font-light uppercase tracking-[0.12em] sm:tracking-[0.22em] md:tracking-[0.26em] lg:tracking-[0.3em] leading-[1.08] mb-5 sm:mb-7 font-outfit text-center whitespace-nowrap">
               PROGETTIAMO IL FUTURO
             </h1>
 
             {/* Sottotitolo / Paragrafo */}
-            <p className="text-white/95 text-[14.5px] sm:text-[16px] md:text-[17px] font-normal max-w-[340px] sm:max-w-xl leading-[1.65] mb-8 sm:mb-9 font-outfit text-center">
+            <p className="text-white/95 text-[15px] sm:text-[17px] md:text-[18px] font-normal max-w-[340px] sm:max-w-2xl leading-[1.65] mb-8 sm:mb-9 font-outfit text-center">
               Affianchiamo le imprese nella costruzione di offerte tecniche capaci di generare nuove opportunità di lavoro. Ogni aggiudicazione è il risultato di un percorso costruito insieme e un nuovo punto di partenza per crescere.
             </p>
 
