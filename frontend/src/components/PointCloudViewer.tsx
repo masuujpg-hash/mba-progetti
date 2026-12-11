@@ -40,7 +40,7 @@ export default function PointCloudViewer() {
     let animId = 0;
     let angleY = 0.55;
     let scanPhase = 0;
-    const angleX = 0.42;
+    const angleX = -0.45;
     const cosX = Math.cos(angleX);
     const sinX = Math.sin(angleX);
 
