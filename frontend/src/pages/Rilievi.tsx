@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { CaretRight, Crosshair, Scan, Compass, FileText, LinkedinLogo } from '@phosphor-icons/react';
+import { CaretRight, Crosshair, Scan, Compass, FileText } from '@phosphor-icons/react';
 import PointCloudViewer from '../components/PointCloudViewer';
 
 export default function Rilievi() {
@@ -72,41 +72,41 @@ export default function Rilievi() {
         </div>
 
         {/* Fascia Collaborazione Di BIM Engineering (aperta con filetti orizzontali) */}
-        <div className="border-y border-[#dfe3ea] py-7 sm:py-8 flex flex-col md:flex-row md:items-center justify-between gap-6 md:gap-10">
+        <div className="border-y border-[#dfe3ea] py-8 sm:py-10 flex flex-col md:flex-row md:items-center justify-between gap-6 md:gap-12">
           <div className="shrink-0 flex items-center">
             <img
               src="/media/logo-di-bim.jpg"
               alt="Di BIM Engineering"
-              className="h-14 sm:h-16 w-auto object-contain"
+              className="h-16 sm:h-20 w-auto object-contain"
             />
           </div>
 
-          <div className="flex-1">
-            <span className="inline-block text-[#1B2A4A] text-[12px] font-bold uppercase tracking-[0.18em] border-b-2 border-[#F5C400] pb-0.5 mb-2">
+          <div className="flex-1 max-w-[68ch]">
+            <span className="block text-[#7b869d] text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.2em] mb-2">
               COLLABORAZIONE
             </span>
-            <p className="text-[#3d4a66] text-[16px] sm:text-[17px] font-normal leading-[1.7]">
+            <p className="text-[#3d4a66] text-[15px] sm:text-[16px] font-normal leading-[1.7]">
               Grazie a un rapporto di collaborazione decennale con <strong className="text-[#1B2A4A] font-bold">Di BIM Engineering</strong>, studio dell'ing. Ilario Di Buccio, specialista di rilievi e modellazione BIM, lo studio offre un servizio completo: un unico gruppo di lavoro, con competenze complementari, segue il rilievo dall'acquisizione in campo alla consegna degli elaborati.
             </p>
           </div>
 
-          <div className="shrink-0 flex items-center">
+          <div className="shrink-0 flex items-center md:pr-4">
             <a
               href="https://www.linkedin.com"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn Di BIM Engineering"
-              className="w-10 h-10 border border-[#dfe3ea] hover:border-[#1B2A4A] bg-white text-[#1B2A4A] hover:bg-[#1B2A4A] hover:text-white flex items-center justify-center rounded-[2px] transition-colors"
+              className="w-9 h-9 border border-[#dfe3ea] hover:border-[#1B2A4A] bg-white text-[#1B2A4A] hover:bg-[#1B2A4A] hover:text-white flex items-center justify-center rounded-[2px] transition-colors font-bold text-[14px] leading-none"
             >
-              <LinkedinLogo size={18} weight="bold" />
+              in
             </a>
           </div>
         </div>
 
         {/* Fascia Strumentazione */}
         <div className="py-7 sm:py-8 border-b border-[#dfe3ea] mb-12">
-          <div className="mb-4">
-            <span className="inline-block text-[#1B2A4A] text-[12px] font-bold uppercase tracking-[0.18em] border-b-2 border-[#F5C400] pb-0.5">
+          <div className="mb-5">
+            <span className="block text-[#7b869d] text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.2em]">
               STRUMENTAZIONE
             </span>
           </div>
