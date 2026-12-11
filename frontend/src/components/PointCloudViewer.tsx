@@ -69,20 +69,20 @@ export default function PointCloudViewer() {
           data.fill(255);
 
           if (pts && pts.length > 0) {
-            angleY += 0.0028;
-            scanPhase += 0.012;
-            const scanY = Math.sin(scanPhase) * 0.55;
+            angleY += 0.0026;
+            scanPhase += 0.011;
 
             const cosY = Math.cos(angleY);
             const sinY = Math.sin(angleY);
 
             const cx = w * 0.5;
             const cy = h * 0.52;
-            const fov = Math.min(w, h) * 0.92;
-            const camDist = 2.55;
+            const fov = Math.min(w, h) * 1.12;
+            const camDist = 2.2;
 
             const { min: minY, max: maxY } = yRangeRef.current;
             const ySpan = maxY - minY || 1;
+            const scanY = minY + ((Math.sin(scanPhase) + 1) * 0.5) * ySpan;
             const dotSize = dpr >= 1.5 ? 2 : 1;
 
             for (let i = 0; i < pts.length; i += 3) {
