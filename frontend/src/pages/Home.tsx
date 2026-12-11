@@ -154,16 +154,17 @@ export default function Home() {
         </div>
 
         {/* Hero Content */}
-        <div className="relative z-10 text-center px-5 sm:px-6 max-w-6xl mx-auto pt-36 sm:pt-44 md:pt-52 pb-16 sm:pb-20 flex flex-col items-center">
+        <div className="relative z-10 text-center px-5 sm:px-6 max-w-6xl mx-auto pt-28 sm:pt-44 md:pt-52 pb-16 sm:pb-20 flex flex-col items-center">
           <div className="flex flex-col items-center w-full">
-            {/* Titolo leggero, grande e arioso su una sola riga */}
+            {/* 2 righe grandi e ariose su mobile, 1 sola riga su tablet/desktop */}
             <motion.h1
               initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-              className="text-white text-[24px] min-[380px]:text-[28px] sm:text-5xl md:text-[58px] lg:text-[68px] xl:text-[74px] font-light uppercase tracking-[0.12em] sm:tracking-[0.22em] md:tracking-[0.26em] lg:tracking-[0.3em] leading-[1.08] mb-5 sm:mb-7 font-outfit text-center whitespace-nowrap"
+              className="text-white text-[36px] min-[380px]:text-[42px] sm:text-5xl md:text-[58px] lg:text-[68px] xl:text-[74px] font-light uppercase tracking-[0.18em] sm:tracking-[0.22em] md:tracking-[0.26em] lg:tracking-[0.3em] leading-[1.15] sm:leading-[1.08] mb-6 sm:mb-7 font-outfit text-center sm:whitespace-nowrap"
             >
-              PROGETTIAMO IL FUTURO
+              <span className="block sm:inline">PROGETTIAMO</span>{' '}
+              <span className="block sm:inline mt-1 sm:mt-0">IL FUTURO</span>
             </motion.h1>
 
             {/* Sottotitolo / Paragrafo */}
